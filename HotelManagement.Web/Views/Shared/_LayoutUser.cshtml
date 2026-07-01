@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="KTTD Hotel - Hệ thống đặt phòng khách sạn 5 sao, trải nghiệm đẳng cấp thượng lưu" />
+    <title>KTTD Hotel - @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/user.css" />
+</head>
+<body>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="mainNav">
+
+        <a href="/User/Home" class="navbar-brand">
+            <span class="brand-icon">🏨</span>
+            <span class="brand-text">KTTD Hotel</span>
+        </a>
+
+        <ul class="navbar-nav">
+            <li><a href="/User/Home" id="nav-home">Trang Chủ</a></li>
+            <li><a href="/User/Rooms" id="nav-rooms">Phòng</a></li>
+            <li><a href="/User/Services" id="nav-services">Dịch Vụ</a></li>
+            <li><a href="/User/Booking" id="nav-booking">Đặt Phòng</a></li>
+            <li><a href="/User/MyBookings" id="nav-mybookings">Lịch Đặt</a></li>
+        </ul>
+
+        <div class="navbar-actions">
+            <div class="user-avatar" title="Nguyen Van A" onclick="window.location.href='/User/Profile'">N</div>
+            <a href="/User/Profile" class="btn-login">Tài Khoản</a>
+        </div>
+
+    </nav>
+
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <span class="name">🏨 KTTD Hotel</span>
+                <p>Khách sạn 5 sao hàng đầu Việt Nam, mang đến trải nghiệm nghỉ dưỡng đẳng cấp thượng lưu với dịch vụ tận tâm và cơ sở vật chất hiện đại.</p>
+            </div>
+
+            <div>
+                <h4>Liên Kết</h4>
+                <ul>
+                    <li><a href="/User/Home">Trang Chủ</a></li>
+                    <li><a href="/User/Rooms">Phòng Nghỉ</a></li>
+                    <li><a href="/User/Services">Dịch Vụ</a></li>
+                    <li><a href="/User/Booking">Đặt Phòng</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Dịch Vụ</h4>
+                <ul>
+                    <li><a href="/User/Services">Breakfast Buffet</a></li>
+                    <li><a href="/User/Services">Spa & Massage</a></li>
+                    <li><a href="/User/Services">Airport Pickup</a></li>
+                    <li><a href="/User/Services">Swimming Pool</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Liên Hệ</h4>
+                <ul>
+                    <li><a href="#">📍 123 Nguyễn Huệ, Q1, TP.HCM</a></li>
+                    <li><a href="tel:+842838234567">📞 +84 28 3823 4567</a></li>
+                    <li><a href="mailto:contact@kttdhotel.com">✉️ contact@kttdhotel.com</a></li>
+                    <li><a href="#">🕐 24/7 Hỗ trợ</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 KTTD Hotel. Tất cả quyền được bảo lưu.</span>
+            <span>Thiết kế với ❤️ bởi KTTD Team</span>
+        </div>
+
+    </footer>
+
+    <!-- Global JS -->
+    <script>
+        window.API_BASE = "http://10.106.40.243:5109";
+        
+        // Clean up expired session-only tokens on page load if remember me is not checked
+        (function() {
+            const rememberMe = localStorage.getItem("remember_me");
+            const sessionActive = sessionStorage.getItem("session_active");
+            if (rememberMe === "false" && sessionActive !== "true") {
+                localStorage.removeItem("token");
+                localStorage.removeItem("role");
+                localStorage.removeItem("name");
+                localStorage.removeItem("email");
+                localStorage.removeItem("remember_me");
+            }
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update hotel name from localStorage
+            const savedHotelName = localStorage.getItem("hotelName") || "KTTD Hotel";
+            document.title = document.title.replace("KTTD Hotel", savedHotelName);
+            const walker = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+            let node;
+            while (node = walker.nextNode()) {
+                if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) {
+                    continue;
+                }
+                if (node.nodeValue.includes("KTTD Hotel")) {
+                    node.nodeValue = node.nodeValue.replace(/KTTD Hotel/g, savedHotelName);
+                }
+            }
+
+            const name = localStorage.getItem("name");
+            const token = localStorage.getItem("token");
+            const avatarEl = document.querySelector(".user-avatar");
+            const loginBtn = document.querySelector(".btn-login");
+            
+            if (token && name) {
+                if (avatarEl) {
+                    avatarEl.style.display = "flex";
+                    avatarEl.textContent = name.charAt(0).toUpperCase();
+                    avatarEl.title = name;
+                }
+                if (loginBtn) {
+                    loginBtn.textContent = "Đăng Xuất";
+                    loginBtn.href = "#";
+                    loginBtn.onclick = function(e) {
+                        e.preventDefault();
+                        localStorage.clear();
+                        window.location.href = "/User/Login";
+                    };
+                }
+            } else {
+                if (avatarEl) avatarEl.style.display = "none";
+                if (loginBtn) {
+                    loginBtn.textContent = "Đăng Nhập";
+                    loginBtn.href = "/User/Login";
+                }
+            }
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const path = window.location.pathname.toLowerCase();
+        document.querySelectorAll('.navbar-nav a').forEach(a => {
+            if (a.href.toLowerCase().includes(path) && path !== '/') {
+                a.classList.add('active');
+            }
+        });
+        if (path === '/' || path.includes('/user/home')) {
+            document.getElementById('nav-home')?.classList.add('active');
+        }
+
+        // ===== TOAST SYSTEM =====
+        window.showToast = function(msg, type = 'success', duration = 4000) {
+            const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || '✅'}</span>
+                <span class="toast-text">${msg}</span>
+                <span class="toast-close" onclick="removeToast(this.parentElement)">×</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => removeToast(toast), duration);
+        };
+
+        window.removeToast = function(toast) {
+            if (!toast) return;
+            toast.classList.add('removing');
+            setTimeout(() => toast.remove(), 300);
+        };
+
+        // ===== MODAL SYSTEM =====
+        window.showModal = function({ title, body, confirmText = 'Xác Nhận', cancelText = 'Hủy', onConfirm, danger = false }) {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-box">
+                    <button class="modal-close" onclick="closeModal(this)">✕</button>
+                    <h2>${title}</h2>
+                    <p>${body}</p>
+                    <div class="modal-actions">
+                        <button class="btn ${danger ? 'btn-danger' : 'btn-primary'} btn-lg" id="modal-confirm">${confirmText}</button>
+                        <button class="btn btn-outline" onclick="closeModal(this)">${cancelText}</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay.querySelector('.modal-close')); });
+            overlay.querySelector('#modal-confirm').addEventListener('click', () => {
+                closeModal(overlay.querySelector('.modal-close'));
+                if (onConfirm) onConfirm();
+            });
+        };
+
+        window.closeModal = function(btn) {
+            const overlay = btn.closest('.modal-overlay');
+            if (overlay) {
+                overlay.style.animation = 'none';
+                overlay.style.opacity = '0';
+                overlay.style.transition = 'opacity 0.25s';
+                setTimeout(() => overlay.remove(), 250);
+            }
+        };
+
+        // ===== SCROLL ANIMATIONS =====
+        const observer = window.observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>

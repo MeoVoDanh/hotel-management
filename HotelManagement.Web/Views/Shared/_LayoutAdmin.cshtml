@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KTTD Hotel Admin</title>
+    <link rel="stylesheet" href="~/css/admin.css">
+    <script>
+        window.API_BASE = "http://10.106.40.243:5109";
+        
+        // Clean up expired session-only tokens on page load if remember me is not checked
+        const rememberMe = localStorage.getItem("remember_me");
+        const sessionActive = sessionStorage.getItem("session_active");
+        if (rememberMe === "false" && sessionActive !== "true") {
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("name");
+            localStorage.removeItem("email");
+            localStorage.removeItem("remember_me");
+        }
+
+        // Auth guard for Admin Panel
+        const token = localStorage.getItem("token");
+        const role = localStorage.getItem("role");
+        
+        if (!token) {
+            window.location.href = "/User/Login";
+        } else if (role !== "Admin" && role !== "Receptionist") {
+            window.location.href = "/User/Home"; // Customers can only see User/Home
+        }
+
+        // URL Guard for Receptionist role
+        if (role === "Receptionist") {
+            const currentPath = window.location.pathname.toLowerCase();
+            if (currentPath.includes("/admin/employees") || 
+                currentPath.includes("/admin/reports") || 
+                currentPath.includes("/admin/settings")) {
+                window.location.href = "/Admin/Dashboard";
+            }
+        }
+        
+        function handleLogout() {
+            localStorage.clear();
+            window.location.href = "/User/Login";
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedHotelName = localStorage.getItem("hotelName") || "KTTD Hotel";
+            const sidebarH2 = document.querySelector(".sidebar h2");
+            if (sidebarH2) {
+                sidebarH2.textContent = savedHotelName;
+            }
+            document.title = document.title.replace("KTTD Hotel", savedHotelName);
+
+            // Role-based sidebar hiding
+            if (role === "Receptionist") {
+                const employeesMenu = document.getElementById("menuEmployees");
+                const reportsMenu = document.getElementById("menuReports");
+                const settingsMenu = document.getElementById("menuSettings");
+                if (employeesMenu) employeesMenu.style.display = "none";
+                if (reportsMenu) reportsMenu.style.display = "none";
+                if (settingsMenu) settingsMenu.style.display = "none";
+            }
+
+            // Replace "KTTD Hotel" in the main content text nodes
+            const mainContent = document.querySelector(".main");
+            if (mainContent) {
+                const walker = document.createTreeWalker(
+                    mainContent,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+                let node;
+                while (node = walker.nextNode()) {
+                    if (node.parentElement && (node.parentElement.tagName === 'SCRIPT' || node.parentElement.tagName === 'STYLE')) {
+                        continue;
+                    }
+                    if (node.nodeValue.includes("KTTD Hotel")) {
+                        node.nodeValue = node.nodeValue.replace(/KTTD Hotel/g, savedHotelName);
+                    }
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>KTTD Hotel</h2>
+        <ul>
+            <li><a href="/Admin/Dashboard">Dashboard</a></li>
+            <li><a href="/Admin/Rooms">Rooms</a></li>
+            <li><a href="/Admin/Bookings">Bookings</a></li>
+            <li><a href="/Admin/Customers">Customers</a></li>
+            <li id="menuEmployees"><a href="/Admin/Employees">Employees</a></li>
+            <li id="menuReports"><a href="/Admin/Reports">Reports</a></li>
+            <li><a href="/Admin/Services">Services</a></li>
+            <li id="menuSettings"><a href="/Admin/Settings">Settings</a></li>
+            <li><a href="#" onclick="handleLogout()">Logout</a></li>
+        </ul>
+    </div>
+    @RenderBody()
+</body>
+</html>

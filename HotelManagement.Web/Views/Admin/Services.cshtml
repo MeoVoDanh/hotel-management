@@ -1,0 +1,210 @@
+@{
+    ViewData["Title"] = "Services";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Quản Lý Dịch Vụ</h1>
+        <button class="add-btn" id="btnAddService" onclick="showAddServiceModal()">+ Thêm Dịch Vụ</button>
+    </div>
+
+    <!-- Service List -->
+    <div class="content-box">
+        <h2>Danh Sách Dịch Vụ</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Dịch Vụ</th>
+                    <th>Tên Dịch Vụ</th>
+                    <th>Đơn Giá (VND)</th>
+                    <th id="thSvcAction">Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="servicesTableBody">
+                <!-- Rendered dynamically -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let services = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (localStorage.getItem("role") === "Receptionist") {
+            const btnAddService = document.getElementById("btnAddService");
+            if (btnAddService) btnAddService.style.display = "none";
+            const thSvcAction = document.getElementById("thSvcAction");
+            if (thSvcAction) thSvcAction.style.display = "none";
+        }
+        loadServices();
+    });
+
+    function loadServices() {
+        fetch(`${window.API_BASE}/api/services`)
+        .then(res => res.json())
+        .then(data => {
+            services = data;
+            renderServices();
+        })
+        .catch(err => {
+            console.error("Error loading services", err);
+            alert("Lỗi khi tải danh sách dịch vụ!");
+        });
+    }
+
+    function renderServices() {
+        const tbody = document.getElementById("servicesTableBody");
+        const role = localStorage.getItem("role");
+        tbody.innerHTML = "";
+
+        if (services.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="${role === 'Receptionist' ? 3 : 4}" style="text-align:center;">Chưa có dịch vụ nào.</td></tr>`;
+            return;
+        }
+
+        services.forEach(svc => {
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(svc.price);
+            const row = document.createElement("tr");
+            
+            const tableActionHtml = role === 'Receptionist' ? '' : `
+                <td>
+                    <button class="edit-btn" onclick="showEditServiceModal(${svc.id})">Sửa</button>
+                    <button class="delete-btn" style="background:#ef4444; margin-left: 8px;" onclick="deleteService(${svc.id})">Xóa</button>
+                </td>
+            `;
+
+            row.innerHTML = `
+                <td>SVC00${svc.id}</td>
+                <td><strong>${svc.name}</strong></td>
+                <td><strong style="color:#a8873a;">${formattedPrice}</strong></td>
+                ${tableActionHtml}
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function showAddServiceModal() {
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "serviceModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeServiceModal()">✕</button>
+                <h2>Thêm Dịch Vụ Mới</h2>
+                <form id="serviceForm" onsubmit="saveNewService(event)">
+                    <div class="form-group-modal">
+                        <label>Tên Dịch Vụ</label>
+                        <input type="text" id="mSvcName" placeholder="Ví dụ: Giặt ủi" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Đơn Giá (VND)</label>
+                        <input type="number" id="mSvcPrice" placeholder="50000" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <button type="button" class="btn btn-outline" onclick="closeServiceModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function showEditServiceModal(id) {
+        const svc = services.find(x => x.id === id);
+        if (!svc) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "serviceModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeServiceModal()">✕</button>
+                <h2>Sửa Dịch Vụ SVC00${svc.id}</h2>
+                <form id="serviceForm" onsubmit="saveEditService(event, ${svc.id})">
+                    <div class="form-group-modal">
+                        <label>Tên Dịch Vụ</label>
+                        <input type="text" id="mSvcName" value="${svc.name}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Đơn Giá (VND)</label>
+                        <input type="number" id="mSvcPrice" value="${svc.price}" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                        <button type="button" class="btn btn-outline" onclick="closeServiceModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function closeServiceModal() {
+        const modal = document.getElementById("serviceModal");
+        if (modal) modal.remove();
+    }
+
+    function saveNewService(e) {
+        e.preventDefault();
+        const name = document.getElementById("mSvcName").value.trim();
+        const price = parseFloat(document.getElementById("mSvcPrice").value);
+
+        fetch(`${window.API_BASE}/api/services`, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, price })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể thêm dịch vụ mới");
+            alert("Thêm dịch vụ thành công!");
+            closeServiceModal();
+            loadServices();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function saveEditService(e, id) {
+        e.preventDefault();
+        const name = document.getElementById("mSvcName").value.trim();
+        const price = parseFloat(document.getElementById("mSvcPrice").value);
+
+        fetch(`${window.API_BASE}/api/services/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, price })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể cập nhật dịch vụ");
+            alert("Cập nhật dịch vụ thành công!");
+            closeServiceModal();
+            loadServices();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function deleteService(id) {
+        if (!confirm("Bạn có chắc chắn muốn xóa dịch vụ này?")) return;
+
+        fetch(`${window.API_BASE}/api/services/${id}`, {
+            method: 'DELETE',
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể xóa dịch vụ");
+            alert("Xóa dịch vụ thành công!");
+            loadServices();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>

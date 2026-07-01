@@ -1,0 +1,192 @@
+# =============================================================================
+# DOCKER COMPOSE — Hotel Management System
+# =============================================================================
+# Docker Compose duoc dung khi ung dung co nhieu container nhu:
+#   - auth-api    : xu ly xac thuc, JWT
+#   - booking-api : dat phong, thanh toan
+#   - report-api  : bao cao doanh thu
+#   - gateway-api : API Gateway, dieu huong request
+#   - web-app     : giao dien MVC cho admin
+#
+# Thay vi chay tung container rieng le bang nhieu lenh,
+# Docker Compose cho phep quan ly tat ca bang 1 file nay.
+#
+# Lenh khoi dong toan bo he thong:
+#   docker compose up -d           (chay ngam, khong chiem terminal)
+#   docker compose up --build      (build lai image truoc khi chay)
+#   docker compose down            (dung va xoa container, xoa network)
+#   docker compose ps              (xem trang thai cac container: Up / Exited)
+#   docker compose logs -f         (xem log theo thoi gian thuc)
+# =============================================================================
+
+version: '3.8'
+
+# ── NETWORK ──────────────────────────────────────────────────────────────────
+# Docker Compose tu dong tao mot mang noi bo (hotel-network) cho du an nay.
+# Cac container trong cung network co the giao tiep voi nhau qua TEN SERVICE,
+# khong can biet dia chi IP cu the.
+#
+# Vi du: gateway-api goi den auth-api bang "http://auth-api:8080"
+#         → KHONG dung "http://localhost:8080" (localhost trong container = chinh no)
+#
+# Luu y ve host.docker.internal:
+#   MySQL chay tren may that (khong phai container), nen cac API service
+#   ket noi bang "host.docker.internal" thay vi "localhost".
+#   host.docker.internal = dia chi dac biet tro ra may host tu ben trong container.
+# =============================================================================
+
+networks:
+  hotel-network:
+    driver: bridge
+    # driver: bridge = mang noi bo tieu chuan, cac container cung network noi chuyen duoc voi nhau
+
+services:
+
+  # ── SERVICE 1: auth-api ────────────────────────────────────────────────────
+  # Vai tro: Xu ly xac thuc nguoi dung, cap va xac minh JWT token
+  # Truy cap tu may that: http://localhost:5206 (HTTP) | https://localhost:7121 (HTTPS)
+  auth-api:
+
+    # image: Ten cua Docker image se duoc tao ra sau khi build
+    # Mot image la "ban mau" chua ung dung va moi truong can thiet de chay.
+    # Mot image co the dung de tao nhieu container khac nhau.
+    image: hotel-auth-api
+
+    # container_name: Ten cua container dang chay thuc te
+    # Container la "ban mau dang chay" (instance cua image)
+    container_name: hotel-auth-api
+
+    # build: Tu build image tu Dockerfile trong du an (khac voi image: co san tren Docker Hub)
+    # Dung build: khi ban co source code rieng va Dockerfile rieng cua project.
+    # → image:  = dung image co san
+    # → build:  = tu build image moi tu project cua minh
+    build:
+      # context: Thu muc Docker se copy source code tu day vao qua trinh build
+      context: ./HotelManagementSystem
+      # dockerfile: Duong dan den Dockerfile (cong thuc tao image)
+      dockerfile: 3. Presentation/HotelManagement.Auth.Api/Dockerfile
+
+    # restart: always → Container tu dong khoi dong lai khi crash hoac khi may reboot
+    restart: always
+
+    # environment: Bien moi truong truyen vao ben trong container
+    # Day la cach truyen cau hinh ma khong can hardcode trong source code
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Ket noi MySQL tren may that qua host.docker.internal (khong dung localhost)
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Port=3306;User ID=root;Password=080705Trong;Database=hotel_db;
+
+    # ports: Map port giua may that va container
+    # Dinh dang: "port_may_that:port_trong_container"
+    # Vi du: "5206:8080" → truy cap localhost:5206 tren may that = port 8080 trong container
+    ports:
+      - "7121:8081"   # HTTPS: may that:7121 → container:8081
+      - "5206:8080"   # HTTP:  may that:5206 → container:8080
+
+    networks:
+      - hotel-network
+
+  # ── SERVICE 2: booking-api ─────────────────────────────────────────────────
+  # Vai tro: Quan ly dat phong, thanh toan (Adapter Pattern: MoMo/PayPal/Cash)
+  # Truy cap tu may that: http://localhost:5191 (HTTP) | https://localhost:7212 (HTTPS)
+  booking-api:
+    image: hotel-booking-api
+    container_name: hotel-booking-api
+    build:
+      context: ./HotelManagementSystem
+      dockerfile: 3. Presentation/HotelManagement.Booking.Api/Dockerfile
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Port=3306;User ID=root;Password=080705Trong;Database=hotel_db;
+    ports:
+      - "7212:8081"   # HTTPS: may that:7212 → container:8081
+      - "5191:8080"   # HTTP:  may that:5191 → container:8080
+    networks:
+      - hotel-network
+
+  # ── SERVICE 3: report-api ──────────────────────────────────────────────────
+  # Vai tro: Cung cap du lieu bao cao doanh thu, thong ke phong
+  # Truy cap tu may that: http://localhost:5099 (HTTP) | https://localhost:7048 (HTTPS)
+  report-api:
+    image: hotel-report-api
+    container_name: hotel-report-api
+    build:
+      context: ./HotelManagementSystem
+      dockerfile: 3. Presentation/HotelManagement.Report.Api/Dockerfile
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Port=3306;User ID=root;Password=080705Trong;Database=hotel_db;
+    ports:
+      - "7048:8081"   # HTTPS: may that:7048 → container:8081
+      - "5099:8080"   # HTTP:  may that:5099 → container:8080
+    networks:
+      - hotel-network
+
+  # ── SERVICE 4: gateway-api ─────────────────────────────────────────────────
+  # Vai tro: API Gateway (YARP Reverse Proxy) — diem vao duy nhat cho tat ca API
+  # Client chi can goi 1 dia chi (gateway), gateway tu dieu huong den dung microservice.
+  # Truy cap tu may that: http://localhost:5109 (HTTP) | https://localhost:7061 (HTTPS)
+  gateway-api:
+    image: hotel-gateway-api
+    container_name: hotel-gateway-api
+    build:
+      context: ./HotelManagementSystem
+      dockerfile: 3. Presentation/HotelManagement.Gateway/Dockerfile
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Gateway dung TEN SERVICE (auth-api, booking-api, report-api) de giao tiep
+      # → KHONG dung localhost (localhost trong container = chinh container gateway-api)
+      # → Cac container trong cung hotel-network tim thay nhau qua ten service
+      - ReverseProxy__Clusters__auth-cluster__Destinations__destination1__Address=http://auth-api:8080
+      - ReverseProxy__Clusters__booking-cluster__Destinations__destination1__Address=http://booking-api:8080
+      - ReverseProxy__Clusters__report-cluster__Destinations__destination1__Address=http://report-api:8080
+    ports:
+      - "7061:8081"   # HTTPS: may that:7061 → container:8081
+      - "5109:8080"   # HTTP:  may that:5109 → container:8080
+
+    # depends_on: gateway-api chi khoi dong SAU KHI auth-api, booking-api, report-api da san sang
+    # Neu gateway start truoc khi cac API kia san sang → request se bi loi ngay
+    depends_on:
+      - auth-api
+      - booking-api
+      - report-api
+
+    networks:
+      - hotel-network
+
+  # ── SERVICE 5: web-app ────────────────────────────────────────────────────
+  # Vai tro: Giao dien quan tri (ASP.NET MVC) cho admin va le tan
+  # Truy cap tu may that: http://localhost:5136 (HTTP) | https://localhost:7262 (HTTPS)
+  web-app:
+    image: hotel-web-app
+    container_name: hotel-web-app
+    build:
+      # context: Thu muc HotelManagement.Web chua source code cua giao dien MVC
+      context: ./HotelManagement.Web
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "7262:8081"   # HTTPS: may that:7262 → container:8081
+      - "5136:8080"   # HTTP:  may that:5136 → container:8080
+    networks:
+      - hotel-network
+
+# =============================================================================
+# GHI CHU VE VOLUMES (khong su dung trong du an nay)
+# =============================================================================
+# Volume dung de chia se du lieu giua may that va container.
+# Vi du: volumes: - ./backend:/app
+#   → ./backend  (thu muc tren may that)  map vao  /app (ben trong container)
+#   → Khi sua code tren may that, container thay doi do ngay — khong can build lai image
+#
+# Du an nay KHONG dung volume vi source code duoc dong goi san vao image
+# thong qua Dockerfile (phuong phap phu hop cho production).
+# Volume thich hop hon khi can hot-reload trong qua trinh development.
+# =============================================================================
+
+

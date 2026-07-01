@@ -1,0 +1,156 @@
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.staticwebassets.endpoints.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.exe
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.deps.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.runtimeconfig.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IO.Hashing.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Yarp.ReverseProxy.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.AssemblyReference.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfo.cs
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Gateway.styles.css
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelMan.3FEA4A37.Up2Date
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\refint\HotelManagement.Gateway.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.genruntimeconfig.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\ref\HotelManagement.Gateway.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.Development.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.staticwebassets.endpoints.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.exe
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.deps.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.runtimeconfig.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IO.Hashing.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Yarp.ReverseProxy.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.AssemblyReference.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfoInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.CoreCompileInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.MvcApplicationPartsAssemblyInfo.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjimswa.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Gateway.styles.css
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.development.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelMan.3FEA4A37.Up2Date
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\refint\HotelManagement.Gateway.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.genruntimeconfig.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\ref\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.staticwebassets.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.exe
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.runtimeconfig.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IO.Hashing.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Yarp.ReverseProxy.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Gateway.styles.css
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelMan.3FEA4A37.Up2Date
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\refint\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.genruntimeconfig.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\ref\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.staticwebassets.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.exe
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.runtimeconfig.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\System.IO.Hashing.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\bin\Debug\net9.0\Yarp.ReverseProxy.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Gateway.styles.css
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelMan.3FEA4A37.Up2Date
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\refint\HotelManagement.Gateway.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\HotelManagement.Gateway.genruntimeconfig.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\3. Presentation\HotelManagement.Gateway\obj\Debug\net9.0\ref\HotelManagement.Gateway.dll

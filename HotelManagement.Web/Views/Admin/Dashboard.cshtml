@@ -1,0 +1,153 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="overlay">
+            <h1>KTTD Hotel Dashboard</h1>
+            <p>Hệ Thống Quản Lý Khách Sạn KTTD</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <div class="cards">
+        <div class="card">
+            <h3>Tổng Số Phòng</h3>
+            <h1 id="totalRooms">0</h1>
+        </div>
+        <div class="card">
+            <h3>Khách Hàng</h3>
+            <h1 id="totalCustomers">0</h1>
+        </div>
+        <div class="card">
+            <h3>Tổng Đơn Đặt</h3>
+            <h1 id="totalBookings">0</h1>
+        </div>
+        <div class="card">
+            <h3>Tổng Doanh Thu</h3>
+            <h1 id="totalRevenue" style="color: #a8873a; font-size: 20px; word-break: break-all;">0 VND</h1>
+        </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="content-box">
+        <h2>Đơn Đặt Phòng Gần Đây</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách Hàng</th>
+                    <th>Số Phòng</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                </tr>
+            </thead>
+            <tbody id="recentBookingsTableBody">
+                <tr>
+                    <td colspan="5" style="text-align: center;">Đang tải danh sách đặt phòng...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- System Notifications -->
+    <div class="content-box">
+        <h2>Thông Báo Hệ Thống</h2>
+        <div id="notificationsContainer">
+            <div class="notify">Chào mừng bạn trở lại hệ thống quản lý KTTD Hotel!</div>
+            <div class="notify" style="background: #eff6ff; border-left-color: #3b82f6;">Hệ thống kết nối API Gateway thành công.</div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 KTTD Hotel - Admin Dashboard
+    </footer>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        loadDashboardStats();
+    });
+
+    function loadDashboardStats() {
+        const headers = { 'Authorization': `Bearer ${localStorage.getItem("token")}` };
+
+        // 1. Fetch Rooms count
+        fetch(`${window.API_BASE}/api/rooms/search`)
+        .then(res => res.json())
+        .then(rooms => {
+            document.getElementById("totalRooms").textContent = rooms.length;
+            
+            // Add notification if rooms are low/empty
+            if (rooms.length === 0) {
+                const notify = document.createElement("div");
+                notify.className = "notify";
+                notify.style.background = "#fef2f2";
+                notify.style.borderLeftColor = "#ef4444";
+                notify.textContent = "Hệ thống chưa có phòng! Vui lòng chạy file Hotel_DB.sql để khởi tạo dữ liệu, sau đó vào mục Quản Lý Phòng để thêm phòng mới.";
+                document.getElementById("notificationsContainer").appendChild(notify);
+            }
+        })
+        .catch(err => console.error("Error loading rooms count", err));
+
+        // 2. Fetch Customers count
+        fetch(`${window.API_BASE}/api/customers`, { headers })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("totalCustomers").textContent = data.length;
+        })
+        .catch(err => console.error("Error loading customers count", err));
+
+        // 3. Fetch Bookings/Receipts count
+        fetch(`${window.API_BASE}/api/receipts`, { headers })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("totalBookings").textContent = data.length;
+            renderRecentBookings(data);
+        })
+        .catch(err => {
+            console.error("Error loading bookings count", err);
+            document.getElementById("recentBookingsTableBody").innerHTML = "<tr><td colspan='5' style='text-align: center; color: red;'>Lỗi khi kết nối đến máy chủ đặt phòng.</td></tr>";
+        });
+
+        // 4. Fetch Revenue
+        fetch(`${window.API_BASE}/api/reports/revenue`, { headers })
+        .then(res => res.json())
+        .then(data => {
+            const formatted = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(data.totalRevenue);
+            document.getElementById("totalRevenue").textContent = formatted;
+        })
+        .catch(err => console.error("Error loading revenue report", err));
+    }
+
+    function renderRecentBookings(bookings) {
+        const tbody = document.getElementById("recentBookingsTableBody");
+        tbody.innerHTML = "";
+
+        if (!bookings || bookings.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='5' style='text-align: center;'>Chưa có đơn đặt phòng nào.</td></tr>";
+            return;
+        }
+
+        // Take top 5 recent bookings
+        const recent = bookings.slice(0, 5);
+
+        recent.forEach(b => {
+            const formattedTotal = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(b.totalAmount);
+            const statusClass = b.status === 'Confirmed' ? 'confirmed' : b.status === 'Pending' ? 'pending' : 'cancelled';
+            const row = document.createElement("tr");
+            
+            row.innerHTML = `
+                <td>BK00${b.id}</td>
+                <td><strong>${b.customerName}</strong></td>
+                <td>Phòng ${b.roomNumber}</td>
+                <td>${formattedTotal}</td>
+                <td><span class="${statusClass}">${b.status}</span></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+</script>

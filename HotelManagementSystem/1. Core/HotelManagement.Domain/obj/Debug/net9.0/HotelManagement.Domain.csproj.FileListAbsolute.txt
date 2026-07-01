@@ -1,0 +1,44 @@
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.deps.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfo.cs
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\refint\HotelManagement.Domain.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\ref\HotelManagement.Domain.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.deps.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfoInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.csproj.CoreCompileInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\refint\HotelManagement.Domain.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\ref\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\refint\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\ref\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\refint\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\1. Core\HotelManagement.Domain\obj\Debug\net9.0\ref\HotelManagement.Domain.dll

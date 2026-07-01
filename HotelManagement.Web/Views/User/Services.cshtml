@@ -1,0 +1,202 @@
+@{
+    ViewData["Title"] = "Dịch Vụ";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="main">
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="hero-badge" style="margin-bottom: 18px;">✨ Dịch Vụ 5 Sao</div>
+        <h1>Tiện Ích Đẳng Cấp</h1>
+        <p>Trải nghiệm đầy đủ các dịch vụ cao cấp được thiết kế riêng cho sự thoải mái của bạn.</p>
+    </div>
+
+
+    <!-- Services Grid -->
+    <section class="section">
+
+        <div class="section-header">
+            <div class="section-badge">Dịch Vụ Nổi Bật</div>
+            <h2>Chúng Tôi Cung Cấp Gì?</h2>
+            <p>Từ bữa sáng tới spa, chúng tôi có mọi thứ để kỳ nghỉ của bạn thêm hoàn hảo.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+            <!-- Loaded dynamically from Database -->
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+    <section style="background: linear-gradient(160deg, #080f1a 0%, #0a1628 100%); padding: 90px 60px; text-align: center;">
+
+        <div class="section-header" style="margin-bottom: 56px;">
+            <div class="section-badge" style="background: rgba(201,168,76,0.12); color: #c9a84c;">Cam Kết</div>
+            <h2 style="color: white;">Tại Sao Chọn KTTD Hotel?</h2>
+            <p style="color: rgba(255,255,255,0.55);">Chúng tôi không chỉ bán phòng, chúng tôi tạo ra những trải nghiệm đáng nhớ.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+
+            <div class="why-card animate-in">
+                <div style="font-size: 44px; margin-bottom: 18px;">🏆</div>
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: #c9a84c; font-family: 'Cormorant Garamond', serif;">Giải Thưởng Quốc Tế</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; font-weight: 300;">Top 10 Khách Sạn Tốt Nhất Đông Nam Á liên tiếp 5 năm.</p>
+            </div>
+
+            <div class="why-card animate-in">
+                <div style="font-size: 44px; margin-bottom: 18px;">⭐</div>
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: #c9a84c; font-family: 'Cormorant Garamond', serif;">Đánh Giá 4.9/5</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; font-weight: 300;">Hơn 5,000 đánh giá 5 sao từ khách hàng trên toàn thế giới.</p>
+            </div>
+
+            <div class="why-card animate-in">
+                <div style="font-size: 44px; margin-bottom: 18px;">🔒</div>
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: #c9a84c; font-family: 'Cormorant Garamond', serif;">Đảm Bảo Hoàn Tiền</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; font-weight: 300;">Chính sách hoàn tiền 100% nếu hủy trước 24 giờ không điều kiện.</p>
+            </div>
+
+            <div class="why-card animate-in">
+                <div style="font-size: 44px; margin-bottom: 18px;">📞</div>
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: #c9a84c; font-family: 'Cormorant Garamond', serif;">Hỗ Trợ 24/7</h3>
+                <p style="font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.75; font-weight: 300;">Đội ngũ concierge luôn sẵn sàng hỗ trợ bất cứ lúc nào.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    const API_BASE = "http://10.106.40.243:5109";
+    let allServices = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadServices();
+    });
+
+    function loadServices() {
+        const grid = document.getElementById("servicesGrid");
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Đang tải danh sách dịch vụ...</div>';
+
+        fetch(`${API_BASE}/api/services`)
+        .then(res => res.json())
+        .then(services => {
+            allServices = services;
+            renderServices();
+        })
+        .catch(err => {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: red;">Không thể kết nối đến máy chủ. Vui lòng thử lại sau!</div>';
+        });
+    }
+
+    function renderServices() {
+        const grid = document.getElementById("servicesGrid");
+        grid.innerHTML = "";
+
+        if (allServices.length === 0) {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Không có dịch vụ nào khả dụng.</div>';
+            return;
+        }
+
+        const detailsMap = {
+            'breakfast buffet': { 
+                icon: '🍳', 
+                desc: 'Hơn 50 món ăn Á - Âu phục vụ từ 6:00 - 10:30. Tươi ngon mỗi ngày với đầu bếp 5 sao.',
+                action: (name, priceStr) => `addToBooking('${name}', '${priceStr}')`
+            },
+            'spa & massage': { 
+                icon: '💆', 
+                desc: 'Liệu pháp thư giãn với tinh dầu thiên nhiên cao cấp. Đặt lịch trước 1 ngày để có giờ phù hợp.',
+                action: (name, priceStr) => `bookAppointment('${name}', '${priceStr}')`
+            },
+            'airport pickup': { 
+                icon: '🚗', 
+                desc: 'Đưa đón sân bay 24/7 với xe Mercedes sang trọng và tài xế riêng thông thạo tiếng Anh.',
+                action: (name, priceStr) => `bookAppointment('${name}', '${priceStr}')`
+            }
+        };
+
+        allServices.forEach(svc => {
+            const key = svc.name.toLowerCase();
+            const config = detailsMap[key] || { 
+                icon: '✨', 
+                desc: 'Trải nghiệm dịch vụ tiện ích đẳng cấp của khách sạn.',
+                action: (name, priceStr) => `requestService('${name}')`
+            };
+
+            const card = document.createElement("div");
+            card.className = "service-card animate-in";
+
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(svc.price);
+            
+            // Map buttons
+            let buttonHtml = '';
+            if (key.includes('swimming') || key.includes('fitness')) {
+                buttonHtml = `<button class="btn btn-outline btn-sm btn-full" disabled>✅ Bao Gồm Khi Lưu Trú</button>`;
+            } else if (key.includes('room service')) {
+                buttonHtml = `<button class="btn btn-primary btn-sm btn-full" onclick="viewMenu()">Xem Menu</button>`;
+            } else {
+                const actionCall = config.action(svc.name, formattedPrice);
+                buttonHtml = `<button class="btn btn-primary btn-sm btn-full" onclick="${actionCall}">Đặt dịch vụ</button>`;
+            }
+
+            card.innerHTML = `
+                <span class="service-icon">${config.icon}</span>
+                <h3>${svc.name}</h3>
+                <p>${config.desc}</p>
+                <div class="service-price">${formattedPrice}</div>
+                ${buttonHtml}
+            `;
+            grid.appendChild(card);
+        });
+
+        // Trigger intersection observer for animation
+        if (window.observer) {
+            document.querySelectorAll('.service-card.animate-in').forEach(el => window.observer.observe(el));
+        }
+    }
+
+    function addToBooking(name, price) {
+        showModal({
+            title: '➕ Thêm Dịch Vụ',
+            body: `Thêm <strong>${name}</strong> (${price}) vào đặt phòng tiếp theo của bạn?`,
+            confirmText: 'Thêm & Đến Booking',
+            onConfirm: () => {
+                localStorage.setItem("preselectedService", name);
+                showToast(`${name} đã được thêm! Hoàn tất đặt phòng.`, 'success');
+                setTimeout(() => window.location.href = '/User/Booking', 1200);
+            }
+        });
+    }
+
+    function bookAppointment(name, price) {
+        showModal({
+            title: `📅 Đặt Lịch – ${name}`,
+            body: `<strong>${name}</strong> (${price})<br/><br/>Nhân viên sẽ liên hệ xác nhận thời gian phù hợp trong vòng 30 phút.`,
+            confirmText: 'Xác Nhận Đặt',
+            onConfirm: () => showToast(`Đã đặt lịch ${name}! Chúng tôi sẽ liên hệ sớm.`, 'success')
+        });
+    }
+
+    function requestService(name) {
+        showModal({
+            title: `🔔 Yêu Cầu Dịch Vụ`,
+            body: `Gửi yêu cầu <strong>${name}</strong>? Nhân viên sẽ đến phòng bạn trong vòng 30 phút.`,
+            confirmText: 'Gửi Yêu Cầu',
+            onConfirm: () => showToast(`Yêu cầu ${name} đã được gửi!`, 'success')
+        });
+    }
+
+    function viewMenu() {
+        showModal({
+            title: '🍽️ Menu Room Service',
+            body: `<strong>Khai vị:</strong> Salad, Soup...<br/><strong>Món chính:</strong> Bò bít tết, Spaghetti, Cơm rang...<br/><strong>Tráng miệng:</strong> Tiramisu, Kem...<br/><br/>Gọi nội bộ số <strong>1099</strong> để đặt món.`,
+            confirmText: 'Đặt Món Ngay (📞 1099)',
+            onConfirm: () => showToast('Vui lòng gọi số nội bộ 1099 để đặt món!', 'info')
+        });
+    }
+</script>

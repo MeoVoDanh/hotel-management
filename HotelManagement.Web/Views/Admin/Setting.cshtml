@@ -1,0 +1,235 @@
+@{
+    ViewData["Title"] = "Settings";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+
+    <h1>System Settings</h1>
+
+    <!-- Statistics -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Hotel Name</h3>
+            <h1 id="statHotelName">KTTD Hotel</h1>
+        </div>
+
+        <div class="card">
+            <h3>Currency</h3>
+            <h1>USD</h1>
+        </div>
+
+        <div class="card">
+            <h3>Check In</h3>
+            <h1>14:00</h1>
+        </div>
+
+        <div class="card">
+            <h3>Check Out</h3>
+            <h1>12:00</h1>
+        </div>
+
+    </div>
+
+    <!-- Hotel Information -->
+    <div class="content-box">
+
+        <h2>Hotel Information</h2>
+
+        <div class="input-group">
+            <label>Hotel Name</label>
+            <input type="text" id="mHotelName" value="KTTD Hotel">
+        </div>
+
+        <div class="input-group">
+            <label>Address</label>
+            <input type="text" id="mHotelAddress" value="Ho Chi Minh City, Vietnam">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="mHotelEmail" value="kttdhotel@gmail.com">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="mHotelPhone" value="0901234567">
+        </div>
+
+    </div>
+
+
+    <!-- Social Media -->
+    <div class="content-box">
+
+        <h2>Social Media</h2>
+
+        <div class="input-group">
+            <label>Facebook</label>
+            <input type="text" id="mHotelFb">
+        </div>
+
+        <div class="input-group">
+            <label>Instagram</label>
+            <input type="text" id="mHotelIg">
+        </div>
+
+        <div class="input-group">
+            <label>Website</label>
+            <input type="text" id="mHotelWeb">
+        </div>
+
+    </div>
+
+
+    <!-- Security -->
+    <div class="content-box">
+
+        <h2>Security Settings</h2>
+
+        <div class="input-group">
+            <label>Admin Username</label>
+            <input type="text" id="mHotelAdminUser" value="admin">
+        </div>
+
+        <div class="input-group">
+            <label>New Password</label>
+            <input type="password" id="mHotelAdminPass">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="mHotelAdminConfirm">
+        </div>
+
+    </div>
+
+
+    <!-- Save Button -->
+    <div class="content-box">
+
+        <button class="add-btn" onclick="saveSettings()">
+            Save Changes
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Load settings from backend API
+        fetch(`${window.API_BASE}/api/settings`)
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể kết nối đến máy chủ");
+            return res.json();
+        })
+        .then(data => {
+            // Update inputs
+            document.getElementById("mHotelName").value = data.hotelName || "KTTD Hotel";
+            document.getElementById("mHotelAddress").value = data.address || "Ho Chi Minh City, Vietnam";
+            document.getElementById("mHotelEmail").value = data.email || "kttdhotel@gmail.com";
+            document.getElementById("mHotelPhone").value = data.phone || "0901234567";
+            document.getElementById("mHotelFb").value = data.facebook || "";
+            document.getElementById("mHotelIg").value = data.instagram || "";
+            document.getElementById("mHotelWeb").value = data.website || "";
+
+            // Update card
+            document.getElementById("statHotelName").textContent = data.hotelName || "KTTD Hotel";
+
+            // Sync with localStorage for instantaneous header/sidebar changes
+            localStorage.setItem("hotelName", data.hotelName || "KTTD Hotel");
+            localStorage.setItem("hotelAddress", data.address || "Ho Chi Minh City, Vietnam");
+            localStorage.setItem("hotelEmail", data.email || "kttdhotel@gmail.com");
+            localStorage.setItem("hotelPhone", data.phone || "0901234567");
+            localStorage.setItem("hotelFb", data.facebook || "");
+            localStorage.setItem("hotelIg", data.instagram || "");
+            localStorage.setItem("hotelWeb", data.website || "");
+        })
+        .catch(err => {
+            console.error("Error loading settings from DB, falling back to localStorage", err);
+            // Fallback to localStorage
+            const hotelName = localStorage.getItem("hotelName") || "KTTD Hotel";
+            const address = localStorage.getItem("hotelAddress") || "Ho Chi Minh City, Vietnam";
+            const email = localStorage.getItem("hotelEmail") || "kttdhotel@gmail.com";
+            const phone = localStorage.getItem("hotelPhone") || "0901234567";
+            const fb = localStorage.getItem("hotelFb") || "";
+            const ig = localStorage.getItem("hotelIg") || "";
+            const web = localStorage.getItem("hotelWeb") || "";
+
+            document.getElementById("mHotelName").value = hotelName;
+            document.getElementById("mHotelAddress").value = address;
+            document.getElementById("mHotelEmail").value = email;
+            document.getElementById("mHotelPhone").value = phone;
+            document.getElementById("mHotelFb").value = fb;
+            document.getElementById("mHotelIg").value = ig;
+            document.getElementById("mHotelWeb").value = web;
+
+            document.getElementById("statHotelName").textContent = hotelName;
+        });
+
+        const adminUser = localStorage.getItem("hotelAdminUser") || "admin";
+        document.getElementById("mHotelAdminUser").value = adminUser;
+    });
+
+    function saveSettings() {
+        const hotelName = document.getElementById("mHotelName").value.trim();
+        const address = document.getElementById("mHotelAddress").value.trim();
+        const email = document.getElementById("mHotelEmail").value.trim();
+        const phone = document.getElementById("mHotelPhone").value.trim();
+        const fb = document.getElementById("mHotelFb").value.trim();
+        const ig = document.getElementById("mHotelIg").value.trim();
+        const web = document.getElementById("mHotelWeb").value.trim();
+        const adminUser = document.getElementById("mHotelAdminUser").value.trim();
+        const adminPass = document.getElementById("mHotelAdminPass").value;
+        const adminConfirm = document.getElementById("mHotelAdminConfirm").value;
+
+        if (adminPass || adminConfirm) {
+            if (adminPass !== adminConfirm) {
+                alert("Mật khẩu xác nhận không khớp!");
+                return;
+            }
+        }
+
+        // Save to backend database
+        fetch(`${window.API_BASE}/api/settings`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({
+                hotelName,
+                currency: "USD",
+                checkInTime: "14:00",
+                checkOutTime: "12:00",
+                address,
+                email,
+                phone,
+                facebook: fb,
+                instagram: ig,
+                website: web
+            })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể cập nhật cấu hình trên cơ sở dữ liệu");
+            return res.json();
+        })
+        .then(data => {
+            // Update localStorage on success
+            localStorage.setItem("hotelName", hotelName);
+            localStorage.setItem("hotelAddress", address);
+            localStorage.setItem("hotelEmail", email);
+            localStorage.setItem("hotelPhone", phone);
+            localStorage.setItem("hotelFb", fb);
+            localStorage.setItem("hotelIg", ig);
+            localStorage.setItem("hotelWeb", web);
+            localStorage.setItem("hotelAdminUser", adminUser);
+
+            alert("Cập nhật cài đặt hệ thống thành công!");
+            window.location.reload();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>

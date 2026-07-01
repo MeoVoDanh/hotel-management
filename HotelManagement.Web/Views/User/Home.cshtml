@@ -1,0 +1,366 @@
+@{
+    ViewData["Title"] = "Trang Chủ";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="main">
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">✨ Khách Sạn 5 Sao Hàng Đầu Việt Nam</div>
+
+            <h1>Trải Nghiệm<br/><span>Đẳng Cấp Thượng Lưu</span></h1>
+
+            <p>Chào mừng đến với KTTD Hotel – nơi mỗi khoảnh khắc trở thành kỷ niệm đáng nhớ với dịch vụ 5 sao và không gian sang trọng vượt trội.</p>
+
+            <div class="hero-actions">
+                <a href="/User/Rooms" class="btn btn-primary btn-lg">🛏️ Xem Phòng</a>
+                <a href="/User/Booking" class="btn btn-ghost btn-lg">📅 Đặt Ngay</a>
+            </div>
+
+        </div>
+
+        <!-- Quick Search -->
+        <div class="search-bar">
+
+            <div class="search-group">
+                <label>Check In</label>
+                <input type="date" id="checkIn" />
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-group">
+                <label>Check Out</label>
+                <input type="date" id="checkOut" />
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-group">
+                <label>Loại Phòng</label>
+                <select id="roomType">
+                    <option>Tất cả phòng</option>
+                    <option>Phòng Deluxe</option>
+                    <option>Phòng Suite</option>
+                    <option>Phòng Gia Đình</option>
+                </select>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-group">
+                <label>Khách</label>
+                <select id="guests">
+                    <option>1 khách</option>
+                    <option>2 khách</option>
+                    <option>3 khách</option>
+                    <option>4+ khách</option>
+                </select>
+            </div>
+
+            <button class="btn-search" onclick="doSearch()">🔍 Tìm Phòng</button>
+
+        </div>
+
+    </section>
+
+    <!-- Stats Row -->
+    <div class="stats-row" style="margin-top: 90px;">
+
+        <div class="stat-item">
+            <span class="stat-number" data-target="120">0</span>
+            <div class="stat-label">Phòng Sang Trọng</div>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number" data-target="5000">0</span>
+            <div class="stat-label">Khách Hàng Hài Lòng</div>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number" data-target="15">0</span>
+            <div class="stat-label">Giải Thưởng Quốc Tế</div>
+        </div>
+
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <div class="stat-label">Hỗ Trợ Khách Hàng</div>
+        </div>
+
+    </div>
+
+
+    <!-- Featured Rooms -->
+    <section class="section animate-in" style="margin-top: 80px;">
+
+        <div class="section-header">
+            <div class="section-badge">Phòng Nổi Bật</div>
+            <h2>Không Gian Nghỉ Dưỡng Lý Tưởng</h2>
+            <p>Mỗi căn phòng là một tác phẩm nghệ thuật, được thiết kế để mang lại sự thoải mái tối đa.</p>
+        </div>
+
+        <div class="rooms-grid" id="featuredRoomsGrid">
+            <!-- Được tải động từ SQL -->
+        </div>
+
+        <div style="text-align: center; margin-top: 48px;">
+            <a href="/User/Rooms" class="btn btn-dark btn-lg">Xem Tất Cả Phòng →</a>
+        </div>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="section animate-in" style="background: #f8fafc; padding: 90px 60px;">
+
+        <div class="section-header">
+            <div class="section-badge">Dịch Vụ</div>
+            <h2>Tiện Ích Đẳng Cấp 5 Sao</h2>
+            <p>Chúng tôi cung cấp đầy đủ các dịch vụ cao cấp để chuyến nghỉ dưỡng của bạn thêm hoàn hảo.</p>
+        </div>
+
+        <div class="services-grid" id="featuredServicesGrid">
+            <!-- Được tải động từ SQL -->
+        </div>
+
+        <div style="text-align: center; margin-top: 48px;">
+            <a href="/User/Services" class="btn btn-primary btn-lg">Xem Tất Cả Dịch Vụ</a>
+        </div>
+
+    </section>
+
+
+    <!-- CTA Section -->
+    <section class="section animate-in" style="background: linear-gradient(160deg, #080f1a 0%, #0a1628 60%, #0f2044 100%); text-align: center; position: relative; overflow: hidden;">
+
+        <div style="position: absolute; top: -30%; left: 50%; transform: translateX(-50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%); pointer-events: none;"></div>
+
+        <div style="position: relative; z-index: 1;">
+            <div class="section-badge" style="background: rgba(201,168,76,0.12); color: #c9a84c;">Ưu Đãi Đặc Biệt</div>
+
+            <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(34px,5vw,56px); font-weight: 700; color: white; margin-bottom: 18px; line-height: 1.1;">Sẵn Sàng Trải Nghiệm?</h2>
+
+            <p style="color: rgba(255,255,255,0.6); font-size: 18px; margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; font-weight: 300; line-height: 1.75;">Đặt phòng ngay hôm nay và nhận ưu đãi đặc biệt dành cho khách hàng mới — giảm 15% cho đêm đầu tiên.</p>
+
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+                <a href="/User/Booking" class="btn btn-primary btn-lg">📅 Đặt Phòng Ngay</a>
+                <a href="/User/Login" class="btn btn-ghost btn-lg">🔑 Đăng Nhập</a>
+            </div>
+
+            <div style="display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; opacity: 0.7;">
+                <span style="color: white; font-size: 13px; font-weight: 500;">✓ Miễn phí hủy phòng</span>
+                <span style="color: white; font-size: 13px; font-weight: 500;">✓ Thanh toán tại khách sạn</span>
+                <span style="color: white; font-size: 13px; font-weight: 500;">✓ Xác nhận ngay lập tức</span>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    const API_BASE = "http://10.106.40.243:5109";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadFeaturedRooms();
+        loadFeaturedServices();
+    });
+
+    function loadFeaturedRooms() {
+        const grid = document.getElementById("featuredRoomsGrid");
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Đang tải danh sách phòng...</div>';
+        
+        fetch(`${API_BASE}/api/rooms/search`)
+        .then(res => res.json())
+        .then(rooms => {
+            grid.innerHTML = "";
+            const featured = rooms.slice(0, 3);
+            if (featured.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Không có phòng nổi bật nào.</div>';
+                return;
+            }
+            
+            const typesMap = {
+                'standard': { icon: '🏰', desc: 'Phòng tiêu chuẩn ấm cúng, đầy đủ tiện nghi thiết yếu.' },
+                'deluxe': { icon: '🌅', desc: 'Không gian sang trọng rộng rãi với tầm nhìn thoáng đãng.' },
+                'vip': { icon: '👑', desc: 'Trải nghiệm hoàng gia thượng lưu với dịch vụ cao cấp nhất.' }
+            };
+
+            featured.forEach(room => {
+                const key = (room.type || '').toLowerCase();
+                const config = typesMap[key] || { icon: '🏨', desc: 'Không gian nghỉ dưỡng tuyệt vời đầy đủ tiện nghi.' };
+                const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(room.price);
+                const card = document.createElement("div");
+                card.className = "room-card animate-in";
+                card.onclick = () => window.location.href = '/User/Rooms';
+                card.innerHTML = `
+                    <div class="room-card-img" style="background: linear-gradient(135deg, #1a2744, #0f172a);">
+                        <span class="room-img-placeholder">${config.icon}</span>
+                        <div class="room-badge">${room.type}</div>
+                    </div>
+                    <div class="room-card-body">
+                        <h3>Phòng ${room.roomNumber}</h3>
+                        <div class="room-features">
+                            <span class="room-feature">🛏️ ${room.type === 'VIP' ? '2 King' : '1 King'}</span>
+                            <span class="room-feature">📐 ${room.type === 'VIP' ? '80m²' : room.type === 'Deluxe' ? '50m²' : '35m²'}</span>
+                            <span class="room-feature">🌊 View Đẹp</span>
+                        </div>
+                        <p style="color: #64748b; font-size: 14px; line-height: 1.7; margin-top: 12px; font-weight: 300;">${config.desc}</p>
+                    </div>
+                    <div class="room-card-footer">
+                        <div class="room-price" style="font-size:18px;">${formattedPrice} <span>/đêm</span></div>
+                        <a href="/User/Booking?roomNumber=${room.roomNumber}&type=${room.type}&price=${room.price}" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">Đặt Ngay</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            if (window.observer) {
+                document.querySelectorAll('.room-card.animate-in').forEach(el => window.observer.observe(el));
+            }
+        })
+        .catch(err => {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: red;">Lỗi tải dữ liệu phòng!</div>';
+        });
+    }
+
+    function loadFeaturedServices() {
+        const grid = document.getElementById("featuredServicesGrid");
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Đang tải danh sách dịch vụ...</div>';
+        
+        fetch(`${API_BASE}/api/services`)
+        .then(res => res.json())
+        .then(services => {
+            grid.innerHTML = "";
+            const featured = services.slice(0, 4);
+            if (featured.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Không có dịch vụ nổi bật nào.</div>';
+                return;
+            }
+
+            const servicesMap = {
+                'breakfast buffet': { icon: '🍳', desc: 'Bữa sáng buffet với hơn 50 món ăn từ Á đến Âu, phục vụ từ 6:00 - 10:30 sáng.' },
+                'spa & massage': { icon: '💆', desc: 'Liệu pháp thư giãn cao cấp với các loại tinh dầu thiên nhiên, giảm stress hiệu quả.' },
+                'airport pickup': { icon: '🚗', desc: 'Dịch vụ đưa đón sân bay 24/7 với xe sang trọng và tài xế chuyên nghiệp.' },
+                'swimming pool': { icon: '🏊', desc: 'Hồ bơi vô cực tầng thượng với view thành phố tuyệt đẹp, mở cửa từ 6:00 - 22:00.' }
+            };
+
+            featured.forEach(service => {
+                const key = (service.name || '').toLowerCase();
+                const config = servicesMap[key] || { icon: '🛎️', desc: 'Dịch vụ tiện ích cao cấp chăm sóc tận tình chu đáo.' };
+                const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(service.price);
+                const isFree = service.price === 0 || service.name === 'Swimming Pool';
+                const priceText = isFree ? 'Miễn phí' : formattedPrice;
+                const actionButton = isFree
+                    ? `<button class="btn btn-outline btn-sm btn-full" disabled>✅ Bao Gồm</button>`
+                    : `<button class="btn btn-primary btn-sm btn-full" onclick="addServiceToBooking('${service.name}', ${service.price})">Thêm Vào Booking</button>`;
+                
+                const card = document.createElement("div");
+                card.className = "service-card animate-in";
+                card.innerHTML = `
+                    <span class="service-icon">${config.icon}</span>
+                    <h3>${service.name}</h3>
+                    <p>${config.desc}</p>
+                    <div class="service-price">${priceText}</div>
+                    ${actionButton}
+                `;
+                grid.appendChild(card);
+            });
+
+            if (window.observer) {
+                document.querySelectorAll('.service-card.animate-in').forEach(el => window.observer.observe(el));
+            }
+        })
+        .catch(err => {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: red;">Lỗi tải dữ liệu dịch vụ!</div>';
+        });
+    }
+
+    // Search function
+    function doSearch() {
+        const checkIn = document.getElementById('checkIn').value;
+        const checkOut = document.getElementById('checkOut').value;
+        const roomType = document.getElementById('roomType').value;
+        const guests = document.getElementById('guests').value;
+
+        if (!checkIn || !checkOut) {
+            showToast('Vui lòng chọn ngày check-in và check-out!', 'warning');
+            return;
+        }
+
+        if (new Date(checkOut) <= new Date(checkIn)) {
+            showToast('Ngày check-out phải sau ngày check-in!', 'error');
+            return;
+        }
+
+        showToast('Đang tìm phòng phù hợp...', 'info', 1500);
+        setTimeout(() => window.location.href = '/User/Rooms', 800);
+    }
+
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    const checkInEl = document.getElementById('checkIn');
+    const checkOutEl = document.getElementById('checkOut');
+    if (checkInEl && checkOutEl) {
+        checkInEl.min = today;
+        checkOutEl.min = today;
+        checkInEl.addEventListener('change', function() {
+            checkOutEl.min = this.value;
+        });
+    }
+
+    // Services
+    function addServiceToBooking(name, price) {
+        const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
+        showModal({
+            title: '🍳 Thêm Dịch Vụ',
+            body: `Bạn muốn thêm <strong>${name}</strong> (+${formattedPrice}/ngày) vào đặt phòng tiếp theo?`,
+            confirmText: 'Thêm vào Booking',
+            onConfirm: () => {
+                showToast(`${name} đã được thêm vào giỏ! Chọn phòng để hoàn tất.`, 'success');
+                setTimeout(() => window.location.href = '/User/Booking', 1500);
+            }
+        });
+    }
+
+    function bookService(name) {
+        showModal({
+            title: '📅 Đặt Dịch Vụ',
+            body: `Đặt lịch <strong>${name}</strong>? Nhân viên sẽ liên hệ xác nhận thời gian trong vòng 30 phút.`,
+            confirmText: 'Xác Nhận Đặt',
+            onConfirm: () => showToast(`Đã đặt lịch ${name}! Chúng tôi sẽ liên hệ sớm.`, 'success')
+        });
+    }
+
+    // Counter animation
+    function animateCounter(el, target, suffix = '') {
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = Math.floor(current).toLocaleString() + suffix;
+        }, 16);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const nums = entry.target.querySelectorAll('[data-target]');
+                nums.forEach(el => {
+                    const target = parseInt(el.dataset.target);
+                    const suffix = '+';
+                    animateCounter(el, target, suffix);
+                });
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.stats-row').forEach(el => counterObserver.observe(el));
+</script>

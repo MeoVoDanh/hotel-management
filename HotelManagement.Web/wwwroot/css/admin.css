@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI',sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+.main {
+    margin-left: 260px;
+    padding: 30px;
+}
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #0f172a;
+    padding: 30px 20px;
+}
+
+    .sidebar h2 {
+        color: white;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+    }
+
+        .sidebar ul li {
+            margin: 20px 0;
+        }
+
+            .sidebar ul li a {
+                text-decoration: none;
+                color: white;
+                font-size: 18px;
+                transition: 0.3s;
+            }
+
+                .sidebar ul li a:hover {
+                    color: #d4af37;
+                }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+    .card h3 {
+        color: gray;
+        margin-bottom: 10px;
+    }
+
+    .card h1 {
+        color: #0f172a;
+    }
+
+.content-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+    .content-box h2 {
+        margin-bottom: 20px;
+        color: #0f172a;
+    }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    table th {
+        background: #0f172a;
+        color: white;
+        padding: 15px;
+    }
+
+    table td {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+    }
+.add-btn {
+    background: #d4af37;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.room-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.room-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+.hero {
+    height: 300px;
+    border-radius: 20px;
+    background: url('/images/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.4);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+}
+
+    .overlay h1 {
+        font-size: 50px;
+    }
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-top: 20px;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+}
+
+.login-page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right,#0f172a,#1e3a8a);
+}
+
+.login-container {
+    width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .login-header h1 {
+        color: #0f172a;
+    }
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #d4af37;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+.notify {
+    background: #ecfdf5;
+    border-left: 5px solid green;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+
+.confirmed {
+    color: green;
+    font-weight: bold;
+}
+
+.pending {
+    color: orange;
+    font-weight: bold;
+}
+
+.cancelled {
+    color: red;
+    font-weight: bold;
+}
+
+.card,
+.room-card,
+.content-box {
+    transition: .3s;
+}
+
+    .card:hover,
+    .room-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eee;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0f172a;
+    border-radius: 10px;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: gray;
+    padding-bottom: 30px;
+}
+
+@media(max-width:900px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .room-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s forwards;
+}
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: none; border: none; font-size: 20px; cursor: pointer;
+}
+.modal-actions {
+    display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;
+}
+.form-group-modal {
+    margin-bottom: 16px;
+}
+.form-group-modal label {
+    display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;
+}
+.form-group-modal input, .form-group-modal select {
+    width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+}
+.btn {
+    padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+.btn-primary { background: #d4af37; color: white; }
+.btn-outline { border: 1px solid #ddd; background: white; }
+.btn-danger { background: #ef4444; color: white; }
+.badge-confirmed { color: green; font-weight: bold; }
+.badge-cancelled { color: red; font-weight: bold; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

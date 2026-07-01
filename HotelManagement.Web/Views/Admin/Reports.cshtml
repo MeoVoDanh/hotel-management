@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <h1>Báo Cáo Doanh Thu & Dịch Vụ</h1>
+
+    <!-- Revenue Summary -->
+    <div class="content-box">
+        <h2>Tổng Doanh Thu Hóa Đơn</h2>
+        <div style="background: #f8fafc; border-left: 4px solid #d4af37; padding: 24px; border-radius: 12px; margin-top: 15px;">
+            <div style="font-size: 14px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Tổng doanh thu thực tế</div>
+            <div id="revenueValue" style="font-size: 36px; font-weight: 800; color: #0f172a; margin-top: 8px;">0 VND</div>
+        </div>
+    </div>
+
+    <!-- Composite Service Catalog -->
+    <div class="content-box">
+        <h2>Gói Dịch Vụ Phân Cấp (Composite Pattern)</h2>
+        <p style="color:#64748b; font-size:14px; margin-bottom: 20px;">
+            Thông tin chi tiết về các dịch vụ riêng lẻ và các gói dịch vụ khuyến mãi được thiết kế động theo cấu trúc cây (Composite Pattern).
+        </p>
+        
+        <table id="catalogTable">
+            <thead>
+                <tr>
+                    <th>Tên Gói / Dịch Vụ</th>
+                    <th>Loại Tiện Ích</th>
+                    <th>Giá Gói / Dịch Vụ</th>
+                </tr>
+            </thead>
+            <tbody id="catalogTableBody">
+                <tr>
+                    <td colspan="3" style="text-align:center;">Đang tải danh mục dịch vụ...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        loadRevenueReport();
+        loadServiceCatalog();
+    });
+
+    function loadRevenueReport() {
+        fetch(`${window.API_BASE}/api/reports/revenue`, {
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            const formatted = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(data.totalRevenue);
+            document.getElementById("revenueValue").textContent = formatted;
+        })
+        .catch(err => {
+            console.error("Error loading revenue report", err);
+            document.getElementById("revenueValue").innerHTML = "<span style='color:red;'>Lỗi khi tải doanh thu!</span>";
+        });
+    }
+
+    function loadServiceCatalog() {
+        fetch(`${window.API_BASE}/api/reports/services/catalog`, {
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            renderCatalog(data.catalog);
+        })
+        .catch(err => {
+            console.error("Error loading service catalog", err);
+            document.getElementById("catalogTableBody").innerHTML = "<tr><td colspan='3' style='text-align:center; color:red;'>Lỗi khi tải danh mục dịch vụ!</td></tr>";
+        });
+    }
+
+    function renderCatalog(catalog) {
+        const tbody = document.getElementById("catalogTableBody");
+        tbody.innerHTML = "";
+
+        if (!catalog || catalog.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='3' style='text-align:center; color:#64748b;'>Trống</td></tr>";
+            return;
+        }
+
+        catalog.forEach(item => {
+            const row = document.createElement("tr");
+            const isBundle = item.type.includes("Bundle");
+            const typeStyle = isBundle ? "color: #d4af37; font-weight:600;" : "color: #3498db;";
+            
+            row.innerHTML = `
+                <td><strong>${item.name}</strong></td>
+                <td><span style="${typeStyle}">${item.type}</span></td>
+                <td><strong style="color:#a8873a;">${item.price}</strong></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+</script>

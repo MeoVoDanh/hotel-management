@@ -1,0 +1,539 @@
+@{
+    ViewData["Title"] = "Tài Khoản";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="main">
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="hero-badge" style="margin-bottom: 18px;">👤 Trang Cá Nhân</div>
+        <h1>Tài Khoản Của Tôi</h1>
+        <p>Quản lý thông tin tài khoản và lịch sử đặt phòng.</p>
+    </div>
+
+
+    <!-- Profile Layout -->
+    <div class="profile-layout">
+
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+
+            <!-- Profile Card -->
+            <div class="profile-card animate-in">
+                <div class="profile-avatar" id="avatarIcon">N</div>
+                <h3 id="cardName">Nguyen Van A</h3>
+                <p id="cardEmail">nguyen.vana@email.com</p>
+                <div class="profile-badge">✅ Tài Khoản Đã Xác Nhận</div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span class="number" id="statBookings">0</span>
+                        <span class="label">Đặt Phòng</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="number" id="statNights">0</span>
+                        <span class="label">Đêm Nghỉ</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="number" id="statSpend">$0</span>
+                        <span class="label">Chi Tiêu</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="number">Gold</span>
+                        <span class="label">Thành Viên</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <div class="profile-nav animate-in">
+                <a href="#info" class="active" onclick="showSection('info', this)">👤 Thông Tin Cá Nhân</a>
+                <a href="/User/MyBookings">📋 Lịch Đặt Phòng</a>
+                <a href="#password" onclick="showSection('password', this)">🔒 Đổi Mật Khẩu</a>
+                <a href="#notifications" onclick="showSection('notifications', this)">🔔 Thông Báo</a>
+                <a href="#" class="logout" onclick="confirmLogout(event)">🚪 Đăng Xuất</a>
+            </div>
+
+        </div>
+
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+
+            <!-- Personal Info -->
+            <div class="profile-box animate-in" id="section-info">
+                <h3>👤 Thông Tin Cá Nhân</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Họ</label>
+                        <input type="text" id="lastName" value="" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tên</label>
+                        <input type="text" id="firstName" value="" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" value="" readonly style="background-color: #f1f5f9; cursor: not-allowed;" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số Điện Thoại</label>
+                        <input type="tel" id="phone" value="" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số CMND/CCCD</label>
+                        <input type="text" id="identityNumber" value="" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quốc Tịch</label>
+                        <select id="nationality">
+                            <option selected>Việt Nam 🇻🇳</option>
+                            <option>Hoa Kỳ 🇺🇸</option>
+                            <option>Nhật Bản 🇯🇵</option>
+                            <option>Hàn Quốc 🇰🇷</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 28px;">
+                    <button class="btn btn-primary" onclick="saveProfile()">💾 Lưu Thay Đổi</button>
+                    <button class="btn btn-outline" onclick="resetProfile()">Hủy</button>
+                </div>
+
+            </div>
+
+
+            <!-- Change Password -->
+            <div class="profile-box animate-in" id="section-password">
+                <h3>🔒 Đổi Mật Khẩu</h3>
+
+                <div style="max-width: 460px;">
+
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label>Mật Khẩu Hiện Tại</label>
+                        <input type="password" id="currentPwd" placeholder="Nhập mật khẩu hiện tại" />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 18px;">
+                        <label>Mật Khẩu Mới</label>
+                        <input type="password" id="newPwd" placeholder="Tối thiểu 8 ký tự" />
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 28px;">
+                        <label>Xác Nhận Mật Khẩu Mới</label>
+                        <input type="password" id="confirmPwd" placeholder="Nhập lại mật khẩu mới" />
+                    </div>
+
+                    <button class="btn btn-primary" onclick="changePassword()">🔑 Đổi Mật Khẩu</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Notifications -->
+            <div class="profile-box animate-in" id="section-notifications">
+                <h3>🔔 Cài Đặt Thông Báo</h3>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;" id="notifList">
+
+                    <div class="notif-toggle active" onclick="toggleNotif(this)">
+                        <div>
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Email xác nhận đặt phòng</div>
+                            <div style="font-size: 13px; color: #64748b; font-weight: 300;">Nhận email khi có đặt phòng mới hoặc thay đổi</div>
+                        </div>
+                        <div class="toggle-track">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="notif-toggle active" onclick="toggleNotif(this)">
+                        <div>
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Nhắc nhở check-in</div>
+                            <div style="font-size: 13px; color: #64748b; font-weight: 300;">Nhận thông báo trước ngày check-in 1 ngày</div>
+                        </div>
+                        <div class="toggle-track">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="notif-toggle" onclick="toggleNotif(this)">
+                        <div>
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Ưu đãi & Khuyến mãi</div>
+                            <div style="font-size: 13px; color: #64748b; font-weight: 300;">Nhận thông tin về các ưu đãi đặc biệt dành cho bạn</div>
+                        </div>
+                        <div class="toggle-track">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                    <div class="notif-toggle" onclick="toggleNotif(this)">
+                        <div>
+                            <div style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Tin tức khách sạn</div>
+                            <div style="font-size: 13px; color: #64748b; font-weight: 300;">Cập nhật dịch vụ mới và sự kiện tại khách sạn</div>
+                        </div>
+                        <div class="toggle-track">
+                            <div class="toggle-thumb"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary" style="margin-top: 24px;" onclick="saveNotifications()">💾 Lưu Cài Đặt</button>
+
+            </div>
+
+
+            <!-- Membership -->
+            <div class="profile-box animate-in">
+                <h3>🥇 Thông Tin Thành Viên</h3>
+
+                <div class="membership-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; position: relative; z-index: 1;">
+                        <div>
+                            <div style="font-size: 12px; opacity: 0.75; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;">Hạng Thành Viên</div>
+                            <div style="font-size: 32px; font-weight: 800; font-family: 'Cormorant Garamond', serif;">Gold Member</div>
+                        </div>
+                        <div style="font-size: 52px; line-height: 1;">🥇</div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; position: relative; z-index: 1;">
+                        <div>
+                            <div style="font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Điểm Tích Lũy</div>
+                            <div style="font-size: 26px; font-weight: 800; font-family: 'Cormorant Garamond', serif;">1,185 pts</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Đến Platinum</div>
+                            <div style="font-size: 26px; font-weight: 800; font-family: 'Cormorant Garamond', serif;">3,815 pts</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Thành Viên Từ</div>
+                            <div style="font-size: 26px; font-weight: 800; font-family: 'Cormorant Garamond', serif;">01/2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress bar -->
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #64748b;">
+                        <span>Gold: 1,185 pts</span>
+                        <span>Platinum: 5,000 pts</span>
+                    </div>
+                    <div style="height: 8px; background: #e2e8f0; border-radius: 8px; overflow: hidden;">
+                        <div style="height: 100%; width: 23.7%; background: linear-gradient(90deg, #c9a84c, #a8873a); border-radius: 8px; transition: width 1s ease;" id="memberProgress"></div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 5px; font-weight: 500;">Ưu đãi Gold</div>
+                        <div style="font-weight: 700; color: #0f172a;">Giảm 10% mọi đặt phòng</div>
+                    </div>
+                    <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 5px; font-weight: 500;">Late Check-out</div>
+                        <div style="font-weight: 700; color: #0f172a;">Miễn phí đến 14:00</div>
+                    </div>
+                    <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 5px; font-weight: 500;">Nâng Cấp Phòng</div>
+                        <div style="font-weight: 700; color: #0f172a;">Ưu tiên khi có phòng</div>
+                    </div>
+                    <div style="padding: 16px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="font-size: 12px; color: #64748b; margin-bottom: 5px; font-weight: 500;">Welcome Drink</div>
+                        <div style="font-weight: 700; color: #0f172a;">Miễn phí khi check-in</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const API_BASE = "http://10.106.40.243:5109";
+    let currentUserProfile = null;
+
+    // Load user data on DOMContentLoaded
+    document.addEventListener("DOMContentLoaded", function() {
+        loadUserProfile();
+    });
+
+    function loadUserProfile() {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            showToast("Vui lòng đăng nhập để tiếp tục!", "error");
+            setTimeout(() => window.location.href = "/User/Login", 1500);
+            return;
+        }
+
+        fetch(`${API_BASE}/api/auth/profile`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) {
+                if (res.status === 401) {
+                    localStorage.clear();
+                    window.location.href = "/User/Login";
+                }
+                throw new Error("Không thể tải thông tin cá nhân");
+            }
+            return res.json();
+        })
+        .then(data => {
+            currentUserProfile = data;
+            
+            // Populate form fields
+            const nameParts = data.name.trim().split(" ");
+            let firstName = "";
+            let lastName = "";
+            if (nameParts.length > 1) {
+                firstName = nameParts[nameParts.length - 1];
+                lastName = nameParts.slice(0, nameParts.length - 1).join(" ");
+            } else {
+                firstName = data.name;
+                lastName = "";
+            }
+
+            document.getElementById("lastName").value = lastName;
+            document.getElementById("firstName").value = firstName;
+            document.getElementById("email").value = data.email || "";
+            document.getElementById("phone").value = data.phone || "";
+            document.getElementById("identityNumber").value = data.identityNumber || "";
+
+            // Populate Sidebar Card
+            document.getElementById("cardName").textContent = data.name;
+            document.getElementById("cardEmail").textContent = data.email || "";
+            document.getElementById("avatarIcon").textContent = firstName ? firstName.charAt(0).toUpperCase() : "?";
+
+            // Fetch dynamic stats: receipt history
+            fetchCustomerStats(data.phone || data.email, token);
+        })
+        .catch(err => {
+            showToast(err.message, "error");
+        });
+    }
+
+    function fetchCustomerStats(phoneOrEmail, token) {
+        if (!phoneOrEmail) return;
+        fetch(`${API_BASE}/api/receipts/customer/${phoneOrEmail}`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        })
+        .then(res => res.json())
+        .then(bookings => {
+            const count = bookings.length;
+            document.getElementById("statBookings").textContent = count;
+            
+            // Calculate nights and spend based on confirmed bookings
+            let spend = 0;
+            let nights = 0;
+            bookings.forEach(b => {
+                if (b.status === "Confirmed" || b.status === "Thành công") {
+                    spend += b.totalAmount || 0;
+                    if (b.checkInDate && b.checkOutDate) {
+                        const diffTime = Math.abs(new Date(b.checkOutDate) - new Date(b.checkInDate));
+                        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                        nights += diffDays;
+                    }
+                }
+            });
+            document.getElementById("statNights").textContent = nights;
+            document.getElementById("statSpend").textContent = `$${spend.toLocaleString()}`;
+        })
+        .catch(err => console.error("Error fetching user stats:", err));
+    }
+
+    // Section navigation
+    function showSection(id, link) {
+        event.preventDefault();
+        document.querySelectorAll('.profile-nav a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('[id^="section-"]').forEach(s => {
+            s.style.transition = 'opacity 0.3s ease';
+            s.style.opacity = '0.4';
+            setTimeout(() => s.style.opacity = '1', 300);
+        });
+        const target = document.getElementById('section-' + id);
+        if (target) {
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        }
+    }
+
+    // Save profile
+    function saveProfile() {
+        const lastName  = document.getElementById('lastName').value.trim();
+        const firstName = document.getElementById('firstName').value.trim();
+        const phone     = document.getElementById('phone').value.trim();
+        const identityNumber = document.getElementById('identityNumber').value.trim();
+        const token     = localStorage.getItem("token");
+
+        if (!lastName || !firstName)    { showToast('Vui lòng nhập họ và tên!', 'error'); return; }
+        if (!phone) { showToast('Vui lòng nhập số điện thoại!', 'error'); return; }
+
+        const combinedName = `${lastName} ${firstName}`.trim();
+        const btn = event.target;
+        btn.innerHTML = '<span class="btn-spinner"></span> Đang lưu...';
+        btn.disabled = true;
+
+        fetch(`${API_BASE}/api/auth/profile`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                name: combinedName,
+                phone: phone,
+                identityNumber: identityNumber
+            })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Cập nhật thông tin thất bại");
+            return res.json();
+        })
+        .then(data => {
+            btn.innerHTML = '💾 Lưu Thay Đổi';
+            btn.disabled = false;
+            showToast('✅ Thông tin cá nhân đã được cập nhật!', 'success');
+            
+            // Update UI
+            document.getElementById("cardName").textContent = combinedName;
+            document.getElementById("avatarIcon").textContent = firstName ? firstName.charAt(0).toUpperCase() : "?";
+            localStorage.setItem('name', combinedName);
+        })
+        .catch(err => {
+            btn.innerHTML = '💾 Lưu Thay Đổi';
+            btn.disabled = false;
+            showToast(err.message, 'error');
+        });
+    }
+
+    function resetProfile() {
+        if (currentUserProfile) {
+            showModal({
+                title: 'Hủy Thay Đổi',
+                body: 'Bạn có chắc muốn hủy? Tất cả thay đổi chưa lưu sẽ mất.',
+                confirmText: 'Hủy Thay Đổi',
+                danger: true,
+                onConfirm: () => {
+                    const nameParts = currentUserProfile.name.trim().split(" ");
+                    let firstName = "";
+                    let lastName = "";
+                    if (nameParts.length > 1) {
+                        firstName = nameParts[nameParts.length - 1];
+                        lastName = nameParts.slice(0, nameParts.length - 1).join(" ");
+                    } else {
+                        firstName = currentUserProfile.name;
+                        lastName = "";
+                    }
+
+                    document.getElementById('lastName').value  = lastName;
+                    document.getElementById('firstName').value = firstName;
+                    document.getElementById('phone').value     = currentUserProfile.phone || "";
+                    document.getElementById('identityNumber').value = currentUserProfile.identityNumber || "";
+                    showToast('Đã hoàn về thông tin ban đầu.', 'info');
+                }
+            });
+        }
+    }
+
+    // Change password
+    function changePassword() {
+        const current = document.getElementById('currentPwd').value;
+        const newPwd  = document.getElementById('newPwd').value;
+        const confirm = document.getElementById('confirmPwd').value;
+        const token   = localStorage.getItem("token");
+
+        if (!current) { showToast('Vui lòng nhập mật khẩu hiện tại!', 'error'); return; }
+        if (newPwd.length < 8) { showToast('Mật khẩu mới phải có ít nhất 8 ký tự!', 'error'); return; }
+        if (newPwd !== confirm) { showToast('Mật khẩu xác nhận không khớp!', 'error'); return; }
+
+        const btn = event.target;
+        btn.innerHTML = '<span class="btn-spinner"></span> Đang cập nhật...';
+        btn.disabled = true;
+
+        fetch(`${API_BASE}/api/auth/change-password`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                currentPassword: current,
+                newPassword: newPwd
+            })
+        })
+        .then(res => {
+            if (!res.ok) {
+                return res.json().then(err => { throw new Error(err.message || "Đổi mật khẩu thất bại"); });
+            }
+            return res.json();
+        })
+        .then(data => {
+            btn.innerHTML = '🔑 Đổi Mật Khẩu';
+            btn.disabled = false;
+            document.getElementById('currentPwd').value = '';
+            document.getElementById('newPwd').value     = '';
+            document.getElementById('confirmPwd').value = '';
+            showToast('✅ Mật khẩu đã được cập nhật thành công!', 'success');
+        })
+        .catch(err => {
+            btn.innerHTML = '🔑 Đổi Mật Khẩu';
+            btn.disabled = false;
+            showToast(err.message, 'error');
+        });
+    }
+
+    // Toggle notification
+    function toggleNotif(el) {
+        el.classList.toggle('active');
+    }
+
+    function saveNotifications() {
+        const active = document.querySelectorAll('.notif-toggle.active').length;
+        const btn = event.target;
+        btn.innerHTML = '<span class="btn-spinner"></span> Đang lưu...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            btn.innerHTML = '💾 Lưu Cài Đặt';
+            btn.disabled = false;
+            showToast(`✅ Đã bật ${active} thông báo. Cài đặt đã được lưu!`, 'success');
+        }, 900);
+    }
+
+    // Logout
+    function confirmLogout(e) {
+        e.preventDefault();
+        showModal({
+            title: '🚪 Đăng Xuất',
+            body: 'Bạn có chắc muốn đăng xuất khỏi tài khoản?',
+            confirmText: 'Đăng Xuất',
+            cancelText: 'Ở Lại',
+            danger: true,
+            onConfirm: () => {
+                localStorage.clear();
+                showToast('Đã đăng xuất. Hẹn gặp lại!', 'info');
+                setTimeout(() => window.location.href = '/User/Login', 1500);
+            }
+        });
+    }
+
+    // Animate progress bar
+    setTimeout(function() {
+        var bar = document.getElementById('memberProgress');
+        if (bar) bar.style.width = '23.7%';
+    }, 600);
+
+    function isValidEmail(e) { return /^[^\s]+@@[^\s]+\.[^\s]+$/.test(e); }
+</script>

@@ -1,0 +1,384 @@
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.runtime.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.endpoints.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.exe
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.deps.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.runtimeconfig.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfo.cs
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cs
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Web.styles.css
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\projectbundle\HotelManagement.Web.bundle.scp.css
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\4mjlj5u3tr-b9sayid5wm.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\cdtewijsd7-61n19gt1b8.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\9xrb3rgxyt-xtxxf3hu2r.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qtimxgfdnl-bqjiyaj88i.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qj6r7668tn-c2jlpeoesf.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\c87tlyarcx-erw9l3u2r3.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5n3319pc2z-aexeepp0ev.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\s36mmycuaq-d7shbmvgxk.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7u1m4lpadx-ausgxo2sd3.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p51vw4b0k0-k8d9w2qqmf.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\83642jju8u-cosvhxvwiu.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\j8kksmr25z-ub07r2b239.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3uuyrxfoqw-fvhpjtyr6v.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\r2z99sbvxw-b7pk76d08c.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qz2x9z8mo5-fsbi9cje9m.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vj2oywjmzf-rzd6atqjts.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\dtz4wxbcxr-ee0r1s7dh0.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\aor6a37i7c-dxx9fxp4il.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ug7ptcooa8-jd9uben2k1.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7k206wvmpx-khv3u5hwcm.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\fvso5ggnoy-r4e9w2rdcm.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ol1k4q7vde-lcd1t2u6c8.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1kz4r8c5nm-c2oey78nd0.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvi06pdboo-tdbxkamptv.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\rxo34haewo-j5mq2jizvt.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3pd4ptqbpy-06098lyss8.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\bqcsq4ayt6-nvvlpmu67g.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8y39tvrk87-s35ty4nyc5.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\z2bo372haj-pj5nd1wqec.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1rcosb6yzj-46ein0sx1k.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\nur5hg8l13-v0zj4ognzu.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p3sweog0ud-37tfw0ft22.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xjpp4li2di-hrwsygsryq.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p9lx57id18-pk9g2wxc8p.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\wysxr1jttl-ft3s53vfgj.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5et5npji1g-6cfz1n2cew.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5c2x3ecw13-6pdc2jztkx.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\tk8sq7s9at-493y06b0oq.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igjpbkhn5w-iovd86k7lj.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\pquogvxqo3-vr1egmr9el.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\urxq2spiwi-kbrnm935zg.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1czqvnnkeh-jj8uyg4cgr.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vpe7zx69wf-y7v9cxd14o.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\393pnwwh3z-notf2xhcfb.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\hqtciut7yn-h1s4sie4z3.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\90lto7ogwq-63fj8s7r0e.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7p3ypwqdq8-0j3bgjxly4.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1j7we338gx-47otxtyo56.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qiyu03ni6s-4v8eqarkd7.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gmgess4xjy-356vix0kms.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1yky2tbcvj-83jwlth58m.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\4x9jhkc2om-mrlpezrjn3.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\mhbhm425pr-lzl9nlhx6b.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\miplnsquf9-ag7o75518u.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\q8q2o01hip-x0q3zqp4vz.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8b95sq3rs9-0i3buxo5is.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\kn2dy98yup-o1o13a6vjx.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\0tgyl5gold-ttgo8qnofa.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\x6x5dylzvo-2z0ns9nrw6.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gect4itxe5-muycvpuwrr.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\61hv6kqx9k-87fc7y1x7t.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\i64ejnu60k-mlv21k5csn.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xqg77sespi-2dvbn1e91u.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vq28krnyuj-2dvbn1e91u.gz
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\refint\HotelManagement.Web.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.genruntimeconfig.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagement.Web\obj\Debug\net9.0\ref\HotelManagement.Web.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfoInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.csproj.CoreCompileInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.MvcApplicationPartsAssemblyInfo.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\refint\HotelManagement.Web.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.Development.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.runtime.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.endpoints.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.exe
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.deps.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.runtimeconfig.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Web.styles.css
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\projectbundle\HotelManagement.Web.bundle.scp.css
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvx7cg8i31-a8a7kzer5l.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\upoyl5inbx-222uh5g1p6.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igo5hvl8xj-xtxxf3hu2r.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qtimxgfdnl-bqjiyaj88i.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qj6r7668tn-c2jlpeoesf.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\c87tlyarcx-erw9l3u2r3.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5n3319pc2z-aexeepp0ev.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\s36mmycuaq-d7shbmvgxk.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7u1m4lpadx-ausgxo2sd3.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p51vw4b0k0-k8d9w2qqmf.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\83642jju8u-cosvhxvwiu.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\j8kksmr25z-ub07r2b239.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3uuyrxfoqw-fvhpjtyr6v.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\r2z99sbvxw-b7pk76d08c.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qz2x9z8mo5-fsbi9cje9m.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vj2oywjmzf-rzd6atqjts.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\dtz4wxbcxr-ee0r1s7dh0.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\aor6a37i7c-dxx9fxp4il.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ug7ptcooa8-jd9uben2k1.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7k206wvmpx-khv3u5hwcm.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\fvso5ggnoy-r4e9w2rdcm.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ol1k4q7vde-lcd1t2u6c8.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1kz4r8c5nm-c2oey78nd0.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvi06pdboo-tdbxkamptv.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\rxo34haewo-j5mq2jizvt.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3pd4ptqbpy-06098lyss8.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\bqcsq4ayt6-nvvlpmu67g.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8y39tvrk87-s35ty4nyc5.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\z2bo372haj-pj5nd1wqec.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1rcosb6yzj-46ein0sx1k.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\nur5hg8l13-v0zj4ognzu.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p3sweog0ud-37tfw0ft22.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xjpp4li2di-hrwsygsryq.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p9lx57id18-pk9g2wxc8p.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\wysxr1jttl-ft3s53vfgj.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5et5npji1g-6cfz1n2cew.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5c2x3ecw13-6pdc2jztkx.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\tk8sq7s9at-493y06b0oq.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igjpbkhn5w-iovd86k7lj.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\pquogvxqo3-vr1egmr9el.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\urxq2spiwi-kbrnm935zg.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1czqvnnkeh-jj8uyg4cgr.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vpe7zx69wf-y7v9cxd14o.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\393pnwwh3z-notf2xhcfb.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\hqtciut7yn-h1s4sie4z3.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\90lto7ogwq-63fj8s7r0e.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7p3ypwqdq8-0j3bgjxly4.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1j7we338gx-47otxtyo56.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qiyu03ni6s-4v8eqarkd7.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gmgess4xjy-356vix0kms.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1yky2tbcvj-83jwlth58m.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\4x9jhkc2om-mrlpezrjn3.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\mhbhm425pr-lzl9nlhx6b.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\miplnsquf9-ag7o75518u.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\q8q2o01hip-x0q3zqp4vz.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8b95sq3rs9-0i3buxo5is.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\kn2dy98yup-o1o13a6vjx.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\0tgyl5gold-ttgo8qnofa.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\x6x5dylzvo-2z0ns9nrw6.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gect4itxe5-muycvpuwrr.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\61hv6kqx9k-87fc7y1x7t.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\i64ejnu60k-mlv21k5csn.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xqg77sespi-2dvbn1e91u.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vq28krnyuj-2dvbn1e91u.gz
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.development.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.genruntimeconfig.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\ref\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\refint\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.runtime.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.exe
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.runtimeconfig.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Web.styles.css
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\projectbundle\HotelManagement.Web.bundle.scp.css
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\upoyl5inbx-222uh5g1p6.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igo5hvl8xj-xtxxf3hu2r.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qtimxgfdnl-bqjiyaj88i.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qj6r7668tn-c2jlpeoesf.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\c87tlyarcx-erw9l3u2r3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5n3319pc2z-aexeepp0ev.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\s36mmycuaq-d7shbmvgxk.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7u1m4lpadx-ausgxo2sd3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p51vw4b0k0-k8d9w2qqmf.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\83642jju8u-cosvhxvwiu.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\j8kksmr25z-ub07r2b239.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3uuyrxfoqw-fvhpjtyr6v.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\r2z99sbvxw-b7pk76d08c.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qz2x9z8mo5-fsbi9cje9m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vj2oywjmzf-rzd6atqjts.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\dtz4wxbcxr-ee0r1s7dh0.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\aor6a37i7c-dxx9fxp4il.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ug7ptcooa8-jd9uben2k1.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7k206wvmpx-khv3u5hwcm.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\fvso5ggnoy-r4e9w2rdcm.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ol1k4q7vde-lcd1t2u6c8.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1kz4r8c5nm-c2oey78nd0.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvi06pdboo-tdbxkamptv.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\rxo34haewo-j5mq2jizvt.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3pd4ptqbpy-06098lyss8.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\bqcsq4ayt6-nvvlpmu67g.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8y39tvrk87-s35ty4nyc5.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\z2bo372haj-pj5nd1wqec.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1rcosb6yzj-46ein0sx1k.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\nur5hg8l13-v0zj4ognzu.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p3sweog0ud-37tfw0ft22.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xjpp4li2di-hrwsygsryq.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p9lx57id18-pk9g2wxc8p.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\wysxr1jttl-ft3s53vfgj.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5et5npji1g-6cfz1n2cew.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5c2x3ecw13-6pdc2jztkx.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\tk8sq7s9at-493y06b0oq.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igjpbkhn5w-iovd86k7lj.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\pquogvxqo3-vr1egmr9el.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\urxq2spiwi-kbrnm935zg.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1czqvnnkeh-jj8uyg4cgr.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vpe7zx69wf-y7v9cxd14o.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\393pnwwh3z-notf2xhcfb.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\hqtciut7yn-h1s4sie4z3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\90lto7ogwq-63fj8s7r0e.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7p3ypwqdq8-0j3bgjxly4.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1j7we338gx-47otxtyo56.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qiyu03ni6s-4v8eqarkd7.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gmgess4xjy-356vix0kms.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1yky2tbcvj-83jwlth58m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\4x9jhkc2om-mrlpezrjn3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\mhbhm425pr-lzl9nlhx6b.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\miplnsquf9-ag7o75518u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\q8q2o01hip-x0q3zqp4vz.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8b95sq3rs9-0i3buxo5is.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\kn2dy98yup-o1o13a6vjx.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\0tgyl5gold-ttgo8qnofa.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\x6x5dylzvo-2z0ns9nrw6.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gect4itxe5-muycvpuwrr.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\61hv6kqx9k-87fc7y1x7t.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\i64ejnu60k-mlv21k5csn.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xqg77sespi-2dvbn1e91u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vq28krnyuj-2dvbn1e91u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.genruntimeconfig.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\ref\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvx7cg8i31-qk0mo9o25m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\appsettings.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.runtime.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.staticwebassets.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.exe
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.runtimeconfig.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\bin\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.RazorAssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\bundle\HotelManagement.Web.styles.css
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\scopedcss\projectbundle\HotelManagement.Web.bundle.scp.css
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvx7cg8i31-qk0mo9o25m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\upoyl5inbx-222uh5g1p6.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igo5hvl8xj-xtxxf3hu2r.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qtimxgfdnl-bqjiyaj88i.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qj6r7668tn-c2jlpeoesf.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\c87tlyarcx-erw9l3u2r3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5n3319pc2z-aexeepp0ev.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\s36mmycuaq-d7shbmvgxk.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7u1m4lpadx-ausgxo2sd3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p51vw4b0k0-k8d9w2qqmf.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\83642jju8u-cosvhxvwiu.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\j8kksmr25z-ub07r2b239.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3uuyrxfoqw-fvhpjtyr6v.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\r2z99sbvxw-b7pk76d08c.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qz2x9z8mo5-fsbi9cje9m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vj2oywjmzf-rzd6atqjts.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\dtz4wxbcxr-ee0r1s7dh0.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\aor6a37i7c-dxx9fxp4il.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ug7ptcooa8-jd9uben2k1.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7k206wvmpx-khv3u5hwcm.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\fvso5ggnoy-r4e9w2rdcm.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\ol1k4q7vde-lcd1t2u6c8.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1kz4r8c5nm-c2oey78nd0.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\uvi06pdboo-tdbxkamptv.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\rxo34haewo-j5mq2jizvt.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\3pd4ptqbpy-06098lyss8.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\bqcsq4ayt6-nvvlpmu67g.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8y39tvrk87-s35ty4nyc5.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\z2bo372haj-pj5nd1wqec.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1rcosb6yzj-46ein0sx1k.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\nur5hg8l13-v0zj4ognzu.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p3sweog0ud-37tfw0ft22.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xjpp4li2di-hrwsygsryq.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\p9lx57id18-pk9g2wxc8p.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\wysxr1jttl-ft3s53vfgj.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5et5npji1g-6cfz1n2cew.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\5c2x3ecw13-6pdc2jztkx.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\tk8sq7s9at-493y06b0oq.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\igjpbkhn5w-iovd86k7lj.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\pquogvxqo3-vr1egmr9el.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\urxq2spiwi-kbrnm935zg.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1czqvnnkeh-jj8uyg4cgr.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vpe7zx69wf-y7v9cxd14o.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\393pnwwh3z-notf2xhcfb.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\hqtciut7yn-h1s4sie4z3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\90lto7ogwq-63fj8s7r0e.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\7p3ypwqdq8-0j3bgjxly4.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1j7we338gx-47otxtyo56.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\qiyu03ni6s-4v8eqarkd7.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gmgess4xjy-356vix0kms.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\1yky2tbcvj-83jwlth58m.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\4x9jhkc2om-mrlpezrjn3.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\mhbhm425pr-lzl9nlhx6b.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\miplnsquf9-ag7o75518u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\q8q2o01hip-x0q3zqp4vz.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\8b95sq3rs9-0i3buxo5is.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\kn2dy98yup-o1o13a6vjx.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\0tgyl5gold-ttgo8qnofa.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\x6x5dylzvo-2z0ns9nrw6.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\gect4itxe5-muycvpuwrr.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\61hv6kqx9k-87fc7y1x7t.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\i64ejnu60k-mlv21k5csn.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\xqg77sespi-2dvbn1e91u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\compressed\vq28krnyuj-2dvbn1e91u.gz
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\refint\HotelManagement.Web.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\HotelManagement.Web.genruntimeconfig.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Debug\net9.0\ref\HotelManagement.Web.dll

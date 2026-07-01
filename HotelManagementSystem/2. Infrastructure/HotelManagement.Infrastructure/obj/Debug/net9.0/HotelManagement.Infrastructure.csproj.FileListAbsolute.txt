@@ -1,0 +1,68 @@
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.deps.json
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfo.cs
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelMan.3E78A6F6.Up2Date
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\refint\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Documents\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\ref\HotelManagement.Infrastructure.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.deps.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.AssemblyReference.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfoInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.CoreCompileInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelMan.3E78A6F6.Up2Date
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\refint\HotelManagement.Infrastructure.dll
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.pdb
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\ref\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelMan.3E78A6F6.Up2Date
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\refint\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi (1)\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\ref\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.deps.json
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Application.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\bin\Debug\net9.0\HotelManagement.Domain.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.AssemblyInfo.cs
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelMan.3E78A6F6.Up2Date
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\refint\HotelManagement.Infrastructure.dll
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\HotelManagement.Infrastructure.pdb
+C:\Users\Admin\Downloads\DoAnCuoiKi\DoAnCuoiKi\SA_Project\HotelManagementSystem\2. Infrastructure\HotelManagement.Infrastructure\obj\Debug\net9.0\ref\HotelManagement.Infrastructure.dll

@@ -1,0 +1,277 @@
+@{
+    ViewData["Title"] = "Lịch Đặt Phòng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="main">
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="hero-badge" style="margin-bottom: 18px;">📋 Quản Lý Đặt Phòng</div>
+        <h1>Lịch Sử Đặt Phòng</h1>
+        <p>Quản lý tất cả các đặt phòng của bạn tại đây.</p>
+    </div>
+
+
+    <div class="bookings-container">
+
+        <!-- Summary Stats -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 36px;">
+
+            <div class="stat-card animate-in">
+                <span class="num" style="color: #0f172a;">3</span>
+                <span class="lbl">Tổng Đặt Phòng</span>
+            </div>
+
+            <div class="stat-card animate-in">
+                <span class="num" style="color: var(--success);">1</span>
+                <span class="lbl">Đã Xác Nhận</span>
+            </div>
+
+            <div class="stat-card animate-in">
+                <span class="num" style="color: var(--warning);">1</span>
+                <span class="lbl">Chờ Xác Nhận</span>
+            </div>
+
+            <div class="stat-card animate-in">
+                <span class="num" style="color: var(--gold-500);">$1,185</span>
+                <span class="lbl">Tổng Chi Tiêu</span>
+            </div>
+
+        </div>
+
+
+        <!-- Filter Row -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px;">
+
+            <div class="tab-bar" style="margin-bottom: 0;">
+                <button class="tab-btn active" id="btn-filter-all" onclick="filterBookings('all', this)">Tất Cả</button>
+                <button class="tab-btn" id="btn-filter-confirmed" onclick="filterBookings('confirmed', this)">Đã Xác Nhận</button>
+                <button class="tab-btn" id="btn-filter-pending"   onclick="filterBookings('pending',   this)">Chờ Xác Nhận</button>
+                <button class="tab-btn" id="btn-filter-cancelled" onclick="filterBookings('cancelled', this)">Đã Hủy</button>
+            </div>
+
+            <a href="/User/Booking" class="btn btn-primary">
+                + Đặt Phòng Mới
+            </a>
+
+        </div>
+
+
+        <!-- Booking List -->
+        <div class="booking-list" id="bookingList">
+            <!-- Loaded dynamically from Database -->
+        </div>
+
+        <!-- No results -->
+        <div id="noBookings" style="display: none; text-align: center; padding: 60px; background: white; border-radius: 18px; box-shadow: var(--shadow); margin-top: 18px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📭</div>
+            <h3 style="font-size: 20px; color: #475569; margin-bottom: 8px;">Không có đặt phòng nào</h3>
+            <p style="color: #94a3b8; margin-bottom: 24px;">Chưa có đặt phòng trong danh mục này.</p>
+            <a href="/User/Booking" class="btn btn-primary">+ Đặt Phòng Ngay</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const API_BASE = "http://10.106.40.243:5109";
+    let myBookings = [];
+    let currentFilter = 'all';
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            // Logged in: Fetch profile to get phone
+            fetch(`${API_BASE}/api/auth/profile`, {
+                headers: { "Authorization": `Bearer ${token}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.phone) {
+                    localStorage.setItem("userPhone", data.phone);
+                    loadBookings(data.phone);
+                } else if (data.email) {
+                    // Fallback to email
+                    loadBookings(data.email);
+                } else {
+                    promptForPhone();
+                }
+            })
+            .catch(err => {
+                console.error("Error loading user profile for bookings:", err);
+                const cachedPhone = localStorage.getItem("userPhone");
+                if (cachedPhone) {
+                    loadBookings(cachedPhone);
+                } else {
+                    promptForPhone();
+                }
+            });
+        } else {
+            // Not logged in: Redirect to login
+            showToast("Vui lòng đăng nhập để xem lịch sử đặt phòng!", "warning");
+            setTimeout(() => window.location.href = "/User/Login", 1500);
+        }
+    });
+
+    function promptForPhone() {
+        const phone = prompt("Nhập số điện thoại đặt phòng:");
+        if (phone) {
+            localStorage.setItem("userPhone", phone.trim());
+            loadBookings(phone.trim());
+        }
+    }
+
+    function loadBookings(phone) {
+        const list = document.getElementById("bookingList");
+        list.innerHTML = '<div style="text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Đang tải lịch sử đặt phòng...</div>';
+        
+        fetch(`${API_BASE}/api/receipts/customer/${phone}`)
+        .then(res => res.json())
+        .then(bookings => {
+            myBookings = bookings;
+            renderBookings();
+        })
+        .catch(err => {
+            list.innerHTML = '<div style="text-align: center; padding: 40px; font-size: 16px; color: red;">Lỗi khi kết nối đến máy chủ. Vui lòng tải lại trang!</div>';
+        });
+    }
+
+    function normalizeStatus(status) {
+        if (!status) return 'pending';
+        const s = status.toLowerCase();
+        if (s.includes('confirm') || s.includes('thành công') || s.includes('xác nhận')) return 'confirmed';
+        if (s.includes('cancel') || s.includes('hủy')) return 'cancelled';
+        return 'pending';
+    }
+
+    function renderBookings() {
+        const list = document.getElementById("bookingList");
+        const noBookings = document.getElementById("noBookings");
+        list.innerHTML = "";
+        
+        let filtered = myBookings;
+        if (currentFilter !== 'all') {
+            filtered = myBookings.filter(b => normalizeStatus(b.status) === currentFilter);
+        }
+        
+        // Update stats and filters
+        const countAll = myBookings.length;
+        const countConfirmed = myBookings.filter(b => normalizeStatus(b.status) === 'confirmed').length;
+        const countPending = myBookings.filter(b => normalizeStatus(b.status) === 'pending').length;
+        const countCancelled = myBookings.filter(b => normalizeStatus(b.status) === 'cancelled').length;
+        
+        document.getElementById("btn-filter-all").textContent = `Tất Cả (${countAll})`;
+        document.getElementById("btn-filter-confirmed").textContent = `Đã Xác Nhận (${countConfirmed})`;
+        document.getElementById("btn-filter-pending").textContent = `Chờ Xác Nhận (${countPending})`;
+        document.getElementById("btn-filter-cancelled").textContent = `Đã Hủy (${countCancelled})`;
+
+        document.querySelector(".stat-card:nth-child(1) .num").textContent = countAll;
+        document.querySelector(".stat-card:nth-child(2) .num").textContent = countConfirmed;
+        document.querySelector(".stat-card:nth-child(3) .num").textContent = countPending;
+        
+        let totalSpend = myBookings.filter(b => normalizeStatus(b.status) !== 'cancelled').reduce((sum, b) => sum + b.totalAmount, 0);
+        document.querySelector(".stat-card:nth-child(4) .num").textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(totalSpend);
+
+        if (filtered.length === 0) {
+            noBookings.style.display = "block";
+            return;
+        } else {
+            noBookings.style.display = "none";
+        }
+
+        filtered.forEach(b => {
+            const statusVal = normalizeStatus(b.status);
+            const statusClass = statusVal === 'confirmed' ? 'confirmed' : statusVal === 'pending' ? 'pending' : 'cancelled';
+            const statusLabel = statusVal === 'confirmed' ? '✅ Đã Xác Nhận' : statusVal === 'pending' ? '⏳ Chờ Xác Nhận' : '❌ Đã Hủy';
+            
+            const showCancelBtn = statusVal === 'pending' || statusVal === 'confirmed';
+            const formattedTotal = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(b.totalAmount);
+            
+            const checkInStr = b.checkInDate ? new Date(b.checkInDate).toLocaleDateString('vi-VN') : '';
+            const checkOutStr = b.checkOutDate ? new Date(b.checkOutDate).toLocaleDateString('vi-VN') : '';
+            
+            const item = document.createElement("div");
+            item.className = `booking-item ${statusClass} animate-in`;
+            item.innerHTML = `
+                <div class="booking-info">
+                    <h3>🏨 Phòng ${b.roomNumber || 'N/A'}</h3>
+                    <div class="booking-meta">
+                        <span>📋 Mã Đơn: <strong>BK00${b.id}</strong></span>
+                        <span>📅 Check In: <strong>${checkInStr}</strong></span>
+                        <span>📅 Check Out: <strong>${checkOutStr}</strong></span>
+                        <span>👤 Khách hàng: <strong>${b.customerName}</strong></span>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <span class="badge badge-${statusClass}">${statusLabel}</span>
+                    </div>
+                </div>
+                <div class="booking-actions">
+                    <div class="booking-price">${formattedTotal}</div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button class="btn btn-outline btn-sm" onclick="viewDetail(${b.id}, '${b.roomNumber}', '${checkInStr}', '${checkOutStr}', '${formattedTotal}', '${b.status}')">Chi Tiết</button>
+                        ${showCancelBtn ? `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">Hủy</button>` : ''}
+                    </div>
+                </div>
+            `;
+            list.appendChild(item);
+        });
+
+        // Trigger animations
+        if (window.observer) {
+            document.querySelectorAll('.booking-item.animate-in').forEach(el => window.observer.observe(el));
+        }
+    }
+
+    function filterBookings(status, btn) {
+        currentFilter = status;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBookings();
+    }
+
+    function cancelBooking(id) {
+        showModal({
+            title: '❌ Hủy Đặt Phòng',
+            body: `Bạn có chắc muốn hủy đặt phòng đơn #BK00${id}? Thao tác này không thể hoàn tác.`,
+            confirmText: 'Xác Nhận Hủy',
+            cancelText: 'Không Hủy',
+            danger: true,
+            onConfirm: () => {
+                fetch(`${API_BASE}/api/receipts/${id}`, {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem("token")}`
+                    },
+                    body: JSON.stringify({ status: 'Cancelled' })
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('Hủy thất bại');
+                    showToast(`Đặt phòng #BK00${id} đã được hủy thành công.`, 'info');
+                    loadBookings(localStorage.getItem("userPhone"));
+                })
+                .catch(err => {
+                    showToast(err.message, 'error');
+                });
+            }
+        });
+    }
+
+    function viewDetail(id, room, checkIn, checkOut, total, status) {
+        const statusText = { Confirmed: '✅ Đã Xác Nhận', Pending: '⏳ Chờ Xác Nhận', Cancelled: '❌ Đã Hủy' };
+        showModal({
+            title: `📋 Chi Tiết Đặt Phòng #BK00${id}`,
+            body: `
+                <strong>Phòng:</strong> Phòng ${room}<br/>
+                <strong>Check In:</strong> ${checkIn}<br/>
+                <strong>Check Out:</strong> ${checkOut}<br/>
+                <strong>Tổng tiền:</strong> ${total}<br/>
+                <strong>Trạng thái:</strong> ${statusText[status] || status}
+            `,
+            confirmText: 'Đóng',
+            cancelText: '',
+        });
+    }
+</script>

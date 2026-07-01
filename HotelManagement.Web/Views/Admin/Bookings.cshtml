@@ -1,0 +1,669 @@
+@{
+    ViewData["Title"] = "Bookings";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Quản Lý Đặt Phòng</h1>
+        <button class="add-btn" onclick="showAddBookingModal()">+ Tạo Đơn Đặt Phòng</button>
+    </div>
+
+    <!-- Statistics -->
+    <div class="cards">
+        <div class="card">
+            <h3>Tổng Đơn Đặt</h3>
+            <h1 id="statTotal">0</h1>
+        </div>
+        <div class="card">
+            <h3>Đã Xác Nhận</h3>
+            <h1 id="statConfirmed" style="color: green;">0</h1>
+        </div>
+        <div class="card">
+            <h3>Chờ Nhận Phòng</h3>
+            <h1 id="statWaiting" style="color: #f59e0b;">0</h1>
+        </div>
+        <div class="card">
+            <h3>Chờ Xác Nhận</h3>
+            <h1 id="statPending" style="color: orange;">0</h1>
+        </div>
+        <div class="card">
+            <h3>Đã Hủy</h3>
+            <h1 id="statCancelled" style="color: red;">0</h1>
+        </div>
+    </div>
+
+    <!-- Booking List -->
+    <div class="content-box">
+        <h2>Danh Sách Đơn Đặt</h2>
+        
+        <div style="margin-bottom: 20px;">
+            <select id="statusFilter" onchange="renderBookings()" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; width: 200px;">
+                <option value="all">Tất Cả</option>
+                <option value="Confirmed">Đã Xác Nhận</option>
+                <option value="WaitingCheckIn">Chờ Nhận Phòng</option>
+                <option value="Pending">Chờ Xác Nhận</option>
+                <option value="Cancelled">Đã Hủy</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách Hàng</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Phòng</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Tổng Tiền</th>
+                    <th>Đã Cọc</th>
+                    <th>Còn Lại</th>
+                    <th>Trạng Thái</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="bookingsTableBody">
+                <!-- Rendered dynamically -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ======================================================
+     MODAL: Đặt Cọc (hiện sau khi tạo đơn thành công)
+====================================================== -->
+<div id="depositModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:16px; padding:36px 40px; width:480px; max-width:95vw; box-shadow:0 20px 60px rgba(0,0,0,0.3); position:relative;">
+        <button onclick="closeDepositModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;color:#64748b;">✕</button>
+        <div style="text-align:center; margin-bottom:24px;">
+            <div style="width:64px;height:64px;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                <span style="font-size:28px;">💰</span>
+            </div>
+            <h2 style="margin:0;color:#1e293b;">Thanh Toán Đặt Cọc</h2>
+            <p style="color:#64748b;margin:6px 0 0;">Vui lòng thu tiền đặt cọc trước khi xác nhận</p>
+        </div>
+
+        <div style="background:#f8fafc;border-radius:12px;padding:20px;margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Khách hàng:</span>
+                <strong id="depCustomerName">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Phòng:</span>
+                <strong id="depRoomNumber">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Tổng tiền thuê:</span>
+                <strong id="depTotalAmount" style="color:#1e293b;">—</strong>
+            </div>
+            <hr style="border:none;border-top:1px dashed #cbd5e1;margin:12px 0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:#64748b;font-weight:600;">Số tiền đặt cọc:</span>
+                <strong id="depDepositAmount" style="color:#d97706;font-size:1.3em;">—</strong>
+            </div>
+        </div>
+
+        <!-- PaymentAdapter badge -->
+        <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:0.85em;color:#92400e;">
+            <strong>🔌 PaymentAdapter:</strong> CashPaymentAdapter (Tiền mặt tại quầy)
+        </div>
+
+        <div id="depPaymentResult" style="display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:0.85em;color:#166534;"></div>
+
+        <button id="depConfirmBtn" onclick="processDepositPayment()" style="width:100%;padding:14px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;border-radius:10px;font-size:1em;font-weight:700;cursor:pointer;transition:opacity 0.2s;">
+            ✅ Đã Thanh Toán Cọc
+        </button>
+        <button onclick="closeDepositModal()" style="width:100%;padding:12px;background:transparent;color:#64748b;border:1px solid #e2e8f0;border-radius:10px;font-size:0.9em;margin-top:8px;cursor:pointer;">
+            Đóng
+        </button>
+    </div>
+</div>
+
+<!-- ======================================================
+     MODAL: Xác Nhận Thanh Toán Còn Lại
+====================================================== -->
+<div id="confirmPaymentModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:9999; display:flex; align-items:center; justify-content:center;">
+    <div style="background:#fff; border-radius:16px; padding:36px 40px; width:500px; max-width:95vw; box-shadow:0 20px 60px rgba(0,0,0,0.3); position:relative;">
+        <button onclick="closeConfirmPaymentModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;color:#64748b;">✕</button>
+        <div style="text-align:center; margin-bottom:24px;">
+            <div style="width:64px;height:64px;background:linear-gradient(135deg,#10b981,#059669);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+                <span style="font-size:28px;">🧾</span>
+            </div>
+            <h2 style="margin:0;color:#1e293b;">Xác Nhận Đặt Phòng</h2>
+            <p style="color:#64748b;margin:6px 0 0;">Thu số tiền còn lại để hoàn tất đặt phòng</p>
+        </div>
+
+        <div style="background:#f8fafc;border-radius:12px;padding:20px;margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Khách hàng:</span>
+                <strong id="cpCustomerName">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Phòng:</span>
+                <strong id="cpRoomNumber">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Tổng tiền:</span>
+                <strong id="cpTotalAmount">—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="color:#64748b;">Đã đặt cọc:</span>
+                <strong id="cpDepositAmount" style="color:#f59e0b;">—</strong>
+            </div>
+            <hr style="border:none;border-top:2px solid #e2e8f0;margin:14px 0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:#0f172a;font-weight:700;font-size:1.05em;">Số tiền còn lại:</span>
+                <strong id="cpRemainingAmount" style="color:#059669;font-size:1.4em;">—</strong>
+            </div>
+        </div>
+
+        <!-- PaymentAdapter badge -->
+        <div style="background:#d1fae5;border:1px solid #6ee7b7;border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:0.85em;color:#065f46;">
+            <strong>🔌 PaymentAdapter:</strong> CashPaymentAdapter (Tiền mặt tại quầy) → IPaymentProcessor
+        </div>
+
+        <div id="cpPaymentResult" style="display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:0.85em;color:#166534;"></div>
+
+        <button id="cpConfirmBtn" onclick="processConfirmPayment()" style="width:100%;padding:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;font-size:1em;font-weight:700;cursor:pointer;transition:opacity 0.2s;">
+            ✅ Đã Thanh Toán — Xác Nhận Đặt Phòng
+        </button>
+        <button onclick="closeConfirmPaymentModal()" style="width:100%;padding:12px;background:transparent;color:#64748b;border:1px solid #e2e8f0;border-radius:10px;font-size:0.9em;margin-top:8px;cursor:pointer;">
+            Huỷ
+        </button>
+    </div>
+</div>
+
+<style>
+    /* Hide flex modals when display:none is set */
+    #depositModal[style*="display:none"], #confirmPaymentModal[style*="display:none"] {
+        display: none !important;
+    }
+    .status-waiting {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+    .confirmed {
+        background: #dcfce7;
+        color: #166534;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+    .pending {
+        background: #fff7ed;
+        color: #c2410c;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+    .cancelled {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+    .status-paid {
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+</style>
+
+<script>
+    let bookings = [];
+    let currentDepositData = null;  // Lưu data sau khi tạo đơn
+    let currentConfirmId = null;    // Lưu ID đơn cần xác nhận
+
+    const fmt = (n) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(n || 0);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadBookings();
+    });
+
+    function loadBookings() {
+        fetch(`${window.API_BASE}/api/receipts`, {
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            bookings = data;
+            updateStats();
+            renderBookings();
+        })
+        .catch(err => {
+            console.error("Error loading bookings", err);
+            alert("Lỗi khi tải lịch sử đặt phòng!");
+        });
+    }
+
+    function updateStats() {
+        const total = bookings.length;
+        const confirmed = bookings.filter(b => b.status === 'Confirmed').length;
+        const waiting = bookings.filter(b => b.status === 'WaitingCheckIn').length;
+        const pending = bookings.filter(b => b.status === 'Pending').length;
+        const cancelled = bookings.filter(b => b.status === 'Cancelled').length;
+
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("statConfirmed").textContent = confirmed;
+        document.getElementById("statWaiting").textContent = waiting;
+        document.getElementById("statPending").textContent = pending;
+        document.getElementById("statCancelled").textContent = cancelled;
+    }
+
+    function renderBookings() {
+        const filter = document.getElementById("statusFilter").value;
+        const tbody = document.getElementById("bookingsTableBody");
+        tbody.innerHTML = "";
+
+        let filtered = bookings;
+        if (filter !== "all") {
+            filtered = bookings.filter(b => b.status === filter);
+        }
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='11' style='text-align:center;'>Không tìm thấy đơn đặt phòng nào.</td></tr>";
+            return;
+        }
+
+        filtered.forEach(b => {
+            const formattedTotal = fmt(b.totalAmount);
+            const formattedDeposit = b.depositAmount > 0 ? fmt(b.depositAmount) : '—';
+            const remaining = (b.totalAmount || 0) - (b.depositAmount || 0);
+            const formattedRemaining = (b.status === 'WaitingCheckIn' || b.status === 'Pending')
+                ? `<strong style="color:#059669;">${fmt(remaining)}</strong>`
+                : (b.status === 'Confirmed' ? '<span style="color:#86efac;">✓ Đủ</span>' : '—');
+
+            const checkIn = b.checkInDate ? new Date(b.checkInDate).toLocaleDateString('vi-VN') : '';
+            const checkOut = b.checkOutDate ? new Date(b.checkOutDate).toLocaleDateString('vi-VN') : '';
+            
+            let statusClass = 'pending';
+            let statusText = b.status;
+            if (b.status === 'Confirmed')      { statusClass = 'confirmed'; statusText = 'Đã Xác Nhận'; }
+            else if (b.status === 'WaitingCheckIn') { statusClass = 'status-waiting'; statusText = 'Chờ Nhận Phòng'; }
+            else if (b.status === 'Pending')   { statusClass = 'pending';   statusText = 'Chờ Xác Nhận'; }
+            else if (b.status === 'Cancelled') { statusClass = 'cancelled'; statusText = 'Đã Hủy'; }
+            else if (b.status === 'Paid')      { statusClass = 'status-paid'; statusText = 'Đã Thanh Toán'; }
+
+            const role = localStorage.getItem("role");
+            let actionHtml = '';
+
+            if (b.status === 'WaitingCheckIn') {
+                // Lễ tân xác nhận đặt phòng (thu tiền còn lại)
+                actionHtml = `
+                    <button class="edit-btn" style="background:#059669;white-space:nowrap;" onclick="showConfirmPaymentModal(${b.id})">✅ Xác Nhận Đặt Phòng</button>
+                    <button class="delete-btn" onclick="updateStatus(${b.id}, 'Cancelled')">Hủy</button>
+                `;
+            } else if (b.status === 'Pending') {
+                actionHtml = `
+                    <button class="edit-btn" style="background:green;" onclick="updateStatus(${b.id}, 'Confirmed')">Xác nhận</button>
+                    <button class="delete-btn" onclick="updateStatus(${b.id}, 'Cancelled')">Hủy</button>
+                `;
+            } else if (b.status === 'Confirmed') {
+                actionHtml = `
+                    <button class="delete-btn" onclick="updateStatus(${b.id}, 'Cancelled')">Hủy đơn</button>
+                `;
+            } else {
+                actionHtml = role === 'Receptionist' ? '-' : `
+                    <button class="delete-btn" style="background:#475569;" onclick="deleteBooking(${b.id})">Xóa</button>
+                `;
+            }
+
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>BK00${b.id}</td>
+                <td><strong>${b.customerName}</strong></td>
+                <td>${b.customerPhone}</td>
+                <td>Phòng ${b.roomNumber}</td>
+                <td>${checkIn}</td>
+                <td>${checkOut}</td>
+                <td><strong style="color:#a8873a;">${formattedTotal}</strong></td>
+                <td style="color:#d97706;">${formattedDeposit}</td>
+                <td>${formattedRemaining}</td>
+                <td><span class="${statusClass}">${statusText}</span></td>
+                <td style="display: flex; gap: 6px; flex-wrap:wrap;">
+                    ${actionHtml}
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function updateStatus(id, status) {
+        fetch(`${window.API_BASE}/api/receipts/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ status: status })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Lỗi khi cập nhật trạng thái đơn đặt");
+            alert("Cập nhật trạng thái thành công!");
+            loadBookings();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function deleteBooking(id) {
+        if (!confirm("Bạn có chắc chắn muốn xóa lịch sử đơn đặt này?")) return;
+
+        fetch(`${window.API_BASE}/api/receipts/${id}`, {
+            method: 'DELETE',
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể xóa đơn đặt");
+            alert("Xóa đơn đặt thành công!");
+            loadBookings();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    // ============================================================
+    // TẠO ĐƠN ĐẶT PHÒNG
+    // ============================================================
+    let allRooms = [];
+    let allCustomers = [];
+
+    function showAddBookingModal() {
+        Promise.all([
+            fetch(`${window.API_BASE}/api/customers`, {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem("token")}` }
+            }).then(res => res.json()),
+            fetch(`${window.API_BASE}/api/rooms/search`).then(res => res.json())
+        ])
+        .then(([customersData, roomsData]) => {
+            allCustomers = customersData;
+            allRooms = roomsData;
+
+            const overlay = document.createElement("div");
+            overlay.className = "modal-overlay";
+            overlay.id = "bookingModal";
+            
+            let customerOptions = allCustomers.map(c => 
+                `<option value="${c.id}">${c.name} (${c.phone})</option>`
+            ).join('');
+
+            let roomOptions = allRooms.map(r => {
+                const statusLabel = r.status === 'Available' ? 'Trống' : r.status === 'Occupied' ? 'Có khách' : 'Đang dọn';
+                const disabledAttr = r.status === 'Available' ? '' : 'disabled';
+                return `<option value="${r.id}" ${disabledAttr}>Phòng ${r.roomNumber} - ${r.type} (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(r.price)}/đêm) - ${statusLabel}</option>`;
+            }).join('');
+
+            overlay.innerHTML = `
+                <div class="modal-box">
+                    <button class="modal-close" onclick="closeBookingModal()">✕</button>
+                    <h2>Tạo Đơn Đặt Phòng Mới</h2>
+                    <form id="bookingForm" onsubmit="saveNewBooking(event)">
+                        <div class="form-group-modal">
+                            <label>Chọn Khách Hàng</label>
+                            <select id="mBookCustomerId" required>
+                                <option value="" disabled selected>-- Chọn khách hàng --</option>
+                                ${customerOptions}
+                            </select>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>Chọn Phòng</label>
+                            <select id="mBookRoomId" onchange="calculateBookingTotal()" required>
+                                <option value="" disabled selected>-- Chọn phòng trống --</option>
+                                ${roomOptions}
+                            </select>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>Ngày Check In</label>
+                            <input type="date" id="mBookCheckIn" onchange="calculateBookingTotal()" required>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>Ngày Check Out</label>
+                            <input type="date" id="mBookCheckOut" onchange="calculateBookingTotal()" required>
+                        </div>
+                        <div class="form-group-modal">
+                            <label>Tổng Tiền (VND)</label>
+                            <input type="number" id="mBookTotal" readonly style="background:#f1f5f9;cursor:not-allowed;">
+                        </div>
+                        <div class="form-group-modal">
+                            <label>💰 Số Tiền Đặt Cọc (VND)</label>
+                            <input type="number" id="mBookDeposit" placeholder="Mặc định 30% tổng tiền" min="0">
+                            <small style="color:#64748b;">Để trống = tự động tính 30% tổng tiền</small>
+                        </div>
+                        <div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:0.85em;color:#92400e;">
+                            <strong>🔌 PaymentAdapter:</strong> CashPaymentAdapter sẽ xử lý đặt cọc ngay sau khi tạo đơn.
+                        </div>
+                        <div class="modal-actions">
+                            <button type="submit" class="btn btn-primary">Tạo Đơn & Đặt Cọc</button>
+                            <button type="button" class="btn btn-outline" onclick="closeBookingModal()">Hủy</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById("mBookCheckIn").value = today.toISOString().split('T')[0];
+            document.getElementById("mBookCheckOut").value = tomorrow.toISOString().split('T')[0];
+            document.getElementById("mBookCheckIn").min = today.toISOString().split('T')[0];
+            document.getElementById("mBookCheckOut").min = tomorrow.toISOString().split('T')[0];
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Lỗi khi tải thông tin phòng hoặc khách hàng!");
+        });
+    }
+
+    function closeBookingModal() {
+        const modal = document.getElementById("bookingModal");
+        if (modal) modal.remove();
+    }
+
+    function calculateBookingTotal() {
+        const roomId = parseInt(document.getElementById("mBookRoomId").value);
+        const checkInVal = document.getElementById("mBookCheckIn").value;
+        const checkOutVal = document.getElementById("mBookCheckOut").value;
+
+        if (!roomId || !checkInVal || !checkOutVal) return;
+
+        const room = allRooms.find(r => r.id === roomId);
+        if (!room) return;
+
+        const checkIn = new Date(checkInVal);
+        const checkOut = new Date(checkOutVal);
+
+        if (checkOut <= checkIn) {
+            document.getElementById("mBookTotal").value = 0;
+            return;
+        }
+
+        const diffTime = Math.abs(checkOut - checkIn);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const total = room.price * diffDays;
+        document.getElementById("mBookTotal").value = total;
+
+        // Auto-fill deposit = 30%
+        const depositInput = document.getElementById("mBookDeposit");
+        if (!depositInput.value) {
+            depositInput.placeholder = `Mặc định: ${fmt(Math.round(total * 0.3))}`;
+        }
+    }
+
+    function saveNewBooking(e) {
+        e.preventDefault();
+        const customerId = parseInt(document.getElementById("mBookCustomerId").value);
+        const roomId = parseInt(document.getElementById("mBookRoomId").value);
+        const checkInDate = document.getElementById("mBookCheckIn").value;
+        const checkOutDate = document.getElementById("mBookCheckOut").value;
+        const totalAmount = parseFloat(document.getElementById("mBookTotal").value);
+        const depositRaw = document.getElementById("mBookDeposit").value;
+        const depositAmount = depositRaw ? parseFloat(depositRaw) : Math.round(totalAmount * 0.3);
+
+        const customer = allCustomers.find(c => c.id === customerId);
+        const room = allRooms.find(r => r.id === roomId);
+
+        if (!customer || !room) {
+            alert("Vui lòng chọn khách hàng và phòng hợp lệ!");
+            return;
+        }
+
+        if (depositAmount > totalAmount) {
+            alert("Số tiền đặt cọc không thể lớn hơn tổng tiền!");
+            return;
+        }
+
+        fetch(`${window.API_BASE}/api/receipts/book`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({
+                roomNumber: room.roomNumber,
+                customerName: customer.name,
+                customerPhone: customer.phone,
+                checkInDate: checkInDate,
+                checkOutDate: checkOutDate,
+                totalAmount: totalAmount,
+                depositAmount: depositAmount
+            })
+        })
+        .then(res => {
+            if (!res.ok) return res.json().then(e => { throw new Error(e.message || "Không thể tạo đơn đặt phòng"); });
+            return res.json();
+        })
+        .then(data => {
+            closeBookingModal();
+            loadBookings();
+            // Mở modal đặt cọc
+            openDepositModal(data);
+        })
+        .catch(err => alert(err.message));
+    }
+
+    // ============================================================
+    // MODAL ĐẶT CỌC
+    // ============================================================
+    function openDepositModal(data) {
+        currentDepositData = data;
+        document.getElementById("depCustomerName").textContent = data.customerName || '—';
+        document.getElementById("depRoomNumber").textContent = `Phòng ${data.roomNumber}`;
+        document.getElementById("depTotalAmount").textContent = fmt(data.totalAmount);
+        document.getElementById("depDepositAmount").textContent = fmt(data.depositAmount);
+        document.getElementById("depPaymentResult").style.display = 'none';
+        document.getElementById("depConfirmBtn").disabled = false;
+        document.getElementById("depConfirmBtn").textContent = '✅ Đã Thanh Toán Cọc';
+
+        const modal = document.getElementById("depositModal");
+        modal.style.display = 'flex';
+    }
+
+    function closeDepositModal() {
+        document.getElementById("depositModal").style.display = 'none';
+        currentDepositData = null;
+    }
+
+    function processDepositPayment() {
+        if (!currentDepositData) return;
+        const btn = document.getElementById("depConfirmBtn");
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang xử lý...';
+
+        // Deposit đã được xử lý ở backend khi tạo đơn.
+        // Ở đây chỉ hiển thị kết quả từ depositNote trả về.
+        setTimeout(() => {
+            const resultEl = document.getElementById("depPaymentResult");
+            const note = currentDepositData.depositNote || `[Tiền Mặt] Đã thu ${fmt(currentDepositData.depositAmount)} · Phiếu: BK${String(currentDepositData.id).padStart(4,'0')} · Mục đích: Đặt cọc phòng`;
+            resultEl.innerHTML = `<strong>✅ Thanh toán đặt cọc thành công!</strong><br><small>${note}</small>`;
+            resultEl.style.display = 'block';
+            btn.textContent = '✅ Đã Xác Nhận';
+            btn.style.background = '#86efac';
+            btn.style.color = '#166534';
+        }, 600);
+    }
+
+    // ============================================================
+    // MODAL XÁC NHẬN THANH TOÁN CÒN LẠI
+    // ============================================================
+    function showConfirmPaymentModal(id) {
+        const booking = bookings.find(b => b.id === id);
+        if (!booking) return;
+
+        currentConfirmId = id;
+        const remaining = (booking.totalAmount || 0) - (booking.depositAmount || 0);
+
+        document.getElementById("cpCustomerName").textContent = booking.customerName || '—';
+        document.getElementById("cpRoomNumber").textContent = `Phòng ${booking.roomNumber}`;
+        document.getElementById("cpTotalAmount").textContent = fmt(booking.totalAmount);
+        document.getElementById("cpDepositAmount").textContent = fmt(booking.depositAmount);
+        document.getElementById("cpRemainingAmount").textContent = fmt(remaining);
+        document.getElementById("cpPaymentResult").style.display = 'none';
+        document.getElementById("cpConfirmBtn").disabled = false;
+        document.getElementById("cpConfirmBtn").textContent = '✅ Đã Thanh Toán — Xác Nhận Đặt Phòng';
+
+        document.getElementById("confirmPaymentModal").style.display = 'flex';
+    }
+
+    function closeConfirmPaymentModal() {
+        document.getElementById("confirmPaymentModal").style.display = 'none';
+        currentConfirmId = null;
+    }
+
+    function processConfirmPayment() {
+        if (!currentConfirmId) return;
+        const btn = document.getElementById("cpConfirmBtn");
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang xử lý...';
+
+        fetch(`${window.API_BASE}/api/receipts/${currentConfirmId}/confirm-payment`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ note: "" })
+        })
+        .then(res => {
+            if (!res.ok) return res.json().then(e => { throw new Error(e.message || "Lỗi xác nhận thanh toán"); });
+            return res.json();
+        })
+        .then(data => {
+            const resultEl = document.getElementById("cpPaymentResult");
+            resultEl.innerHTML = `
+                <strong>✅ Xác nhận đặt phòng thành công!</strong><br>
+                <small>${data.paymentNote}</small><br>
+                <small>Còn lại đã thu: <strong>${fmt(data.remainingAmount)}</strong></small>
+            `;
+            resultEl.style.display = 'block';
+            btn.textContent = '✅ Đã Xác Nhận';
+            btn.style.background = '#86efac';
+            btn.style.color = '#166534';
+
+            loadBookings();
+
+            // Tự đóng modal sau 2 giây
+            setTimeout(() => closeConfirmPaymentModal(), 2500);
+        })
+        .catch(err => {
+            btn.disabled = false;
+            btn.textContent = '✅ Đã Thanh Toán — Xác Nhận Đặt Phòng';
+            alert(err.message);
+        });
+    }
+</script>

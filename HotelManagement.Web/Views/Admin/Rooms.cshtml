@@ -1,0 +1,282 @@
+@{
+    ViewData["Title"] = "Rooms";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Quản Lý Phòng</h1>
+        <button class="add-btn" id="btnAddRoom" onclick="showAddRoomModal()">+ Thêm Phòng Mới</button>
+    </div>
+
+    <!-- Room Cards -->
+    <div class="room-cards" id="roomCardsContainer">
+        <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Room List -->
+    <div class="content-box">
+        <h2>Danh Sách Phòng</h2>
+        <table id="roomsTable">
+            <thead>
+                <tr>
+                    <th>Số Phòng</th>
+                    <th>Loại Phòng</th>
+                    <th>Giá / Đêm</th>
+                    <th>Trạng Thái</th>
+                    <th id="thAction">Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="roomsTableBody">
+                <!-- Rendered dynamically -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add/Edit Room Modal (HTML injected dynamically in overlay) -->
+
+
+<script>
+    let rooms = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (localStorage.getItem("role") === "Receptionist") {
+            const btnAddRoom = document.getElementById("btnAddRoom");
+            if (btnAddRoom) btnAddRoom.style.display = "none";
+            const thAction = document.getElementById("thAction");
+            if (thAction) thAction.style.display = "none";
+        }
+        loadRooms();
+    });
+
+    function loadRooms() {
+        fetch(`${window.API_BASE}/api/rooms/search`)
+        .then(res => res.json())
+        .then(data => {
+            rooms = data;
+            renderRooms();
+        })
+        .catch(err => {
+            console.error("Error loading rooms", err);
+            alert("Lỗi khi tải danh sách phòng!");
+        });
+    }
+
+    function renderRooms() {
+        const cardsContainer = document.getElementById("roomCardsContainer");
+        const tableBody = document.getElementById("roomsTableBody");
+        const role = localStorage.getItem("role");
+        
+        cardsContainer.innerHTML = "";
+        tableBody.innerHTML = "";
+
+        if (rooms.length === 0) {
+            cardsContainer.innerHTML = "<p>Chưa có phòng nào được tạo.</p>";
+            tableBody.innerHTML = `<tr><td colspan="${role === 'Receptionist' ? 4 : 5}">Chưa có phòng nào được tạo.</td></tr>`;
+            return;
+        }
+
+        rooms.forEach(room => {
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(room.price);
+            
+            // 1. Render Cards
+            const card = document.createElement("div");
+            card.className = "room-card";
+            const actionHtml = role === 'Receptionist' ? '' : `
+                <div class="action" style="margin-top: 15px; display: flex; gap: 8px;">
+                    <button class="edit-btn" onclick="showEditRoomModal(${room.id})">Sửa</button>
+                    <button class="delete-btn" onclick="deleteRoom(${room.id})">Xóa</button>
+                </div>
+            `;
+            card.innerHTML = `
+                <h2>Phòng ${room.roomNumber}</h2>
+                <p>Loại: <strong>${room.type}</strong></p>
+                <p>Giá: <strong>${formattedPrice}</strong></p>
+                <p>Trạng thái: <strong>${room.status === 'Available' ? 'Trống' : room.status === 'Occupied' ? 'Đang có khách' : 'Đang dọn dẹp'}</strong></p>
+                ${actionHtml}
+            `;
+            cardsContainer.appendChild(card);
+
+            // 2. Render Table Row
+            const row = document.createElement("tr");
+            const statusClass = room.status === 'Available' ? 'confirmed' : 'cancelled';
+            const statusText = room.status === 'Available' ? 'Trống' : room.status === 'Occupied' ? 'Đang có khách' : 'Đang dọn dẹp';
+            
+            const tableActionHtml = role === 'Receptionist' ? '' : `
+                <td>
+                    <button class="edit-btn" onclick="showEditRoomModal(${room.id})">Sửa</button>
+                    <button class="delete-btn" style="background:#ef4444; margin-left: 8px;" onclick="deleteRoom(${room.id})">Xóa</button>
+                </td>
+            `;
+
+            row.innerHTML = `
+                <td>Room ${room.roomNumber}</td>
+                <td>${room.type}</td>
+                <td>${formattedPrice}</td>
+                <td><span class="${statusClass}">${statusText}</span></td>
+                ${tableActionHtml}
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function showAddRoomModal() {
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "roomModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeRoomModal()">✕</button>
+                <h2>Thêm Phòng Mới</h2>
+                <form id="roomForm" onsubmit="saveNewRoom(event)">
+                    <div class="form-group-modal">
+                        <label>Số Phòng</label>
+                        <input type="text" id="mRoomNumber" placeholder="Ví dụ: 101" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Loại Phòng</label>
+                        <select id="mRoomType">
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Giá phòng / Đêm (VND)</label>
+                        <input type="number" id="mPrice" placeholder="500000" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Trạng Thái</label>
+                        <select id="mStatus">
+                            <option value="Available">Trống (Available)</option>
+                            <option value="Occupied">Đang có khách (Occupied)</option>
+                            <option value="Cleaning">Đang dọn dẹp (Cleaning)</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <button type="button" class="btn btn-outline" onclick="closeRoomModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function showEditRoomModal(id) {
+        const room = rooms.find(r => r.id === id);
+        if (!room) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "roomModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeRoomModal()">✕</button>
+                <h2>Sửa Phòng ${room.roomNumber}</h2>
+                <form id="roomForm" onsubmit="saveEditRoom(event, ${room.id})">
+                    <div class="form-group-modal">
+                        <label>Số Phòng</label>
+                        <input type="text" id="mRoomNumber" value="${room.roomNumber}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Loại Phòng</label>
+                        <select id="mRoomType">
+                            <option value="Standard" ${room.type === 'Standard' ? 'selected' : ''}>Standard</option>
+                            <option value="Deluxe" ${room.type === 'Deluxe' ? 'selected' : ''}>Deluxe</option>
+                            <option value="VIP" ${room.type === 'VIP' ? 'selected' : ''}>VIP</option>
+                        </select>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Giá phòng / Đêm (VND)</label>
+                        <input type="number" id="mPrice" value="${room.price}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Trạng Thái</label>
+                        <select id="mStatus">
+                            <option value="Available" ${room.status === 'Available' ? 'selected' : ''}>Trống (Available)</option>
+                            <option value="Occupied" ${room.status === 'Occupied' ? 'selected' : ''}>Đang có khách (Occupied)</option>
+                            <option value="Cleaning" ${room.status === 'Cleaning' ? 'selected' : ''}>Đang dọn dẹp (Cleaning)</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                        <button type="button" class="btn btn-outline" onclick="closeRoomModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function closeRoomModal() {
+        const modal = document.getElementById("roomModal");
+        if (modal) modal.remove();
+    }
+
+    function saveNewRoom(e) {
+        e.preventDefault();
+        const roomNumber = document.getElementById("mRoomNumber").value.trim();
+        const type = document.getElementById("mRoomType").value;
+        const price = parseFloat(document.getElementById("mPrice").value);
+        const status = document.getElementById("mStatus").value;
+
+        fetch(`${window.API_BASE}/api/rooms`, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ roomNumber, type, price, status })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể thêm phòng mới");
+            alert("Thêm phòng thành công!");
+            closeRoomModal();
+            loadRooms();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function saveEditRoom(e, id) {
+        e.preventDefault();
+        const roomNumber = document.getElementById("mRoomNumber").value.trim();
+        const type = document.getElementById("mRoomType").value;
+        const price = parseFloat(document.getElementById("mPrice").value);
+        const status = document.getElementById("mStatus").value;
+
+        fetch(`${window.API_BASE}/api/rooms/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ roomNumber, type, price, status })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể cập nhật thông tin phòng");
+            alert("Cập nhật phòng thành công!");
+            closeRoomModal();
+            loadRooms();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function deleteRoom(id) {
+        if (!confirm("Bạn có chắc chắn muốn xóa phòng này?")) return;
+
+        fetch(`${window.API_BASE}/api/rooms/${id}`, {
+            method: 'DELETE',
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể xóa phòng");
+            alert("Xóa phòng thành công!");
+            loadRooms();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>

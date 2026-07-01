@@ -1,0 +1,8 @@
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\rpswa.dswa.cache.json
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.AssemblyInfoInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.AssemblyInfo.cs
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.csproj.CoreCompileInputs.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.MvcApplicationPartsAssemblyInfo.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.RazorAssemblyInfo.cache
+D:\PTPMUD\DoAnCuoiKi\SA_Project\HotelManagement.Web\obj\Release\net9.0\HotelManagement.Web.RazorAssemblyInfo.cs

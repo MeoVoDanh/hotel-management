@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "HotelManagement.Report.Api.Controllers.ReportsController",
+    "Method": "GetRevenueReport",
+    "RelativePath": "api/Reports/revenue",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

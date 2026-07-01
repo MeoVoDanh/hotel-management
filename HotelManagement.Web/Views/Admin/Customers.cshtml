@@ -1,0 +1,235 @@
+@{
+    ViewData["Title"] = "Customers";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Quản Lý Khách Hàng</h1>
+        <button class="add-btn" onclick="showAddCustomerModal()">+ Thêm Khách Hàng</button>
+    </div>
+
+    <!-- Customer List -->
+    <div class="content-box">
+        <h2>Danh Sách Khách Hàng</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Họ Tên</th>
+                    <th>Email</th>
+                    <th>CMND / CCCD</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="customersTableBody">
+                <!-- Rendered dynamically -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add/Edit Customer Modal Style (Uses the same layout from Rooms) -->
+<script>
+    let customers = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadCustomers();
+    });
+
+    function loadCustomers() {
+        fetch(`${window.API_BASE}/api/customers`, {
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            customers = data;
+            renderCustomers();
+        })
+        .catch(err => {
+            console.error("Error loading customers", err);
+            alert("Lỗi khi tải danh sách khách hàng!");
+        });
+    }
+
+    function renderCustomers() {
+        const tbody = document.getElementById("customersTableBody");
+        tbody.innerHTML = "";
+
+        if (customers.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Chưa có khách hàng nào.</td></tr>";
+            return;
+        }
+
+        customers.forEach(c => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>KH00${c.id}</td>
+                <td><strong>${c.name}</strong></td>
+                <td>${c.email || 'N/A'}</td>
+                <td>${c.identityNumber || 'N/A'}</td>
+                <td>${c.phone || 'N/A'}</td>
+                <td>
+                    <button class="edit-btn" onclick="showEditCustomerModal(${c.id})">Sửa</button>
+                    <button class="delete-btn" style="background:#ef4444; margin-left: 8px;" onclick="deleteCustomer(${c.id})">Xóa</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function showAddCustomerModal() {
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "customerModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeCustomerModal()">✕</button>
+                <h2>Thêm Khách Hàng</h2>
+                <form id="customerForm" onsubmit="saveNewCustomer(event)">
+                    <div class="form-group-modal">
+                        <label>Họ Tên</label>
+                        <input type="text" id="mCustName" placeholder="Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Email</label>
+                        <input type="email" id="mCustEmail" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Số CCCD / CMND</label>
+                        <input type="text" id="mCustIdentity" placeholder="001095001234" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Số Điện Thoại</label>
+                        <input type="text" id="mCustPhone" placeholder="0911223344" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Mật Khẩu (Để KH có thể đăng nhập)</label>
+                        <input type="password" id="mCustPassword" placeholder="Nhập mật khẩu mặc định" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <button type="button" class="btn btn-outline" onclick="closeCustomerModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function showEditCustomerModal(id) {
+        const c = customers.find(x => x.id === id);
+        if (!c) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "customerModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeCustomerModal()">✕</button>
+                <h2>Sửa Khách Hàng KH00${c.id}</h2>
+                <form id="customerForm" onsubmit="saveEditCustomer(event, ${c.id})">
+                    <div class="form-group-modal">
+                        <label>Họ Tên</label>
+                        <input type="text" id="mCustName" value="${c.name}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Email</label>
+                        <input type="email" id="mCustEmail" value="${c.email || ''}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Số CCCD / CMND</label>
+                        <input type="text" id="mCustIdentity" value="${c.identityNumber || ''}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Số Điện Thoại</label>
+                        <input type="text" id="mCustPhone" value="${c.phone || ''}" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                        <button type="button" class="btn btn-outline" onclick="closeCustomerModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function closeCustomerModal() {
+        const modal = document.getElementById("customerModal");
+        if (modal) modal.remove();
+    }
+
+    function saveNewCustomer(e) {
+        e.preventDefault();
+        const name = document.getElementById("mCustName").value.trim();
+        const email = document.getElementById("mCustEmail").value.trim();
+        const identityNumber = document.getElementById("mCustIdentity").value.trim();
+        const phone = document.getElementById("mCustPhone").value.trim();
+        const password = document.getElementById("mCustPassword").value;
+
+        fetch(`${window.API_BASE}/api/customers`, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, email, identityNumber, phone, passwordHash: password })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể tạo khách hàng mới");
+            alert("Thêm khách hàng thành công!");
+            closeCustomerModal();
+            loadCustomers();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function saveEditCustomer(e, id) {
+        e.preventDefault();
+        const name = document.getElementById("mCustName").value.trim();
+        const email = document.getElementById("mCustEmail").value.trim();
+        const identityNumber = document.getElementById("mCustIdentity").value.trim();
+        const phone = document.getElementById("mCustPhone").value.trim();
+
+        // Keep existing password
+        const originalCustomer = customers.find(x => x.id === id);
+        const passwordHash = originalCustomer ? originalCustomer.passwordHash : "";
+
+        fetch(`${window.API_BASE}/api/customers/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, email, identityNumber, phone, passwordHash })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể cập nhật thông tin khách hàng");
+            alert("Cập nhật thông tin thành công!");
+            closeCustomerModal();
+            loadCustomers();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function deleteCustomer(id) {
+        if (!confirm("Bạn có chắc chắn muốn xóa khách hàng này?")) return;
+
+        fetch(`${window.API_BASE}/api/customers/${id}`, {
+            method: 'DELETE',
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể xóa khách hàng");
+            alert("Xóa khách hàng thành công!");
+            loadCustomers();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>

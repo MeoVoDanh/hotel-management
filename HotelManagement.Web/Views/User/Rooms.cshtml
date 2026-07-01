@@ -1,0 +1,168 @@
+@{
+    ViewData["Title"] = "Phòng Nghỉ";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<div class="main">
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <div class="hero-badge" style="margin-bottom: 18px;">🛏️ Danh Sách Phòng</div>
+        <h1>Không Gian Nghỉ Dưỡng Lý Tưởng</h1>
+        <p>Lựa chọn từ bộ sưu tập phòng nghỉ đa dạng — từ Deluxe đến Presidential Suite sang trọng.</p>
+    </div>
+
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <div class="filter-bar-inner">
+            <div class="tab-bar" style="margin-bottom: 0;">
+                <button class="tab-btn active" id="tab-all"      onclick="filterRooms('all',      this)">Tất Cả</button>
+                <button class="tab-btn"         id="tab-standard" onclick="filterRooms('standard', this)">Standard</button>
+                <button class="tab-btn"         id="tab-deluxe"   onclick="filterRooms('deluxe',   this)">Deluxe</button>
+                <button class="tab-btn"         id="tab-vip"      onclick="filterRooms('vip',      this)">VIP</button>
+            </div>
+
+            <div style="margin-left: auto; display: flex; gap: 12px; align-items: center;">
+                <label style="font-size: 13px; color: #64748b; font-weight: 600;">Sắp xếp:</label>
+                <select class="filter-select" id="sortSelect" onchange="sortRooms(this.value)">
+                    <option value="default">Mặc định</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                    <option value="price-desc">Giá giảm dần</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Rooms Grid -->
+    <section class="section">
+
+        <div class="rooms-grid" id="roomsGrid">
+            <!-- Loaded dynamically from Database -->
+        </div>
+
+        <!-- No results message -->
+        <div id="noResults" style="display:none; text-align:center; padding: 60px 20px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+            <h3 style="font-size: 20px; color: #475569; margin-bottom: 8px;">Không tìm thấy phòng</h3>
+            <p style="color: #94a3b8;">Thử bộ lọc khác để xem thêm lựa chọn.</p>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    const API_BASE = "http://10.106.40.243:5109";
+    let allRooms = [];
+    let currentFilter = 'all';
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadRooms();
+    });
+
+    function loadRooms() {
+        const grid = document.getElementById("roomsGrid");
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: #64748b;">Đang tải danh sách phòng...</div>';
+        
+        fetch(`${API_BASE}/api/rooms/search`)
+        .then(res => res.json())
+        .then(rooms => {
+            allRooms = rooms;
+            renderRooms();
+        })
+        .catch(err => {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 16px; color: red;">Không thể kết nối đến máy chủ. Vui lòng thử lại sau!</div>';
+        });
+    }
+
+    function renderRooms() {
+        const grid = document.getElementById("roomsGrid");
+        const noResults = document.getElementById("noResults");
+        grid.innerHTML = "";
+        
+        let filtered = allRooms;
+        if (currentFilter !== 'all') {
+            filtered = allRooms.filter(r => r.type.toLowerCase().includes(currentFilter.toLowerCase()));
+        }
+        
+        // Apply Sort
+        const sortVal = document.getElementById("sortSelect").value;
+        if (sortVal === "price-asc") {
+            filtered.sort((a, b) => a.price - b.price);
+        } else if (sortVal === "price-desc") {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+        
+        if (filtered.length === 0) {
+            noResults.style.display = "block";
+            return;
+        } else {
+            noResults.style.display = "none";
+        }
+        
+        // Emojis and descriptions for types
+        const typesMap = {
+            'standard': { icon: '🏰', desc: 'Phòng tiêu chuẩn ấm cúng, đầy đủ tiện nghi thiết yếu.' },
+            'deluxe': { icon: '🌅', desc: 'Không gian sang trọng rộng rãi với tầm nhìn thoáng đãng.' },
+            'vip': { icon: '👑', desc: 'Trải nghiệm hoàng gia thượng lưu với dịch vụ cao cấp nhất.' }
+        };
+        
+        filtered.forEach(room => {
+            const key = (room.type || '').toLowerCase();
+            const config = typesMap[key] || { icon: '🏨', desc: 'Không gian nghỉ dưỡng tuyệt vời đầy đủ tiện nghi.' };
+            
+            const card = document.createElement("div");
+            card.className = "room-card animate-in";
+            
+            const formattedPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(room.price);
+            
+            const isAvailable = room.status === 'Available';
+            const statusText = room.status === 'Available' ? 'Trống' : room.status === 'Occupied' ? 'Đang có khách' : 'Đang dọn dẹp';
+            const actionButton = isAvailable 
+                ? `<a href="/User/Booking?roomNumber=${room.roomNumber}&type=${room.type}&price=${room.price}" class="btn btn-primary btn-sm">Đặt Ngay</a>`
+                : `<button class="btn btn-dark btn-sm" disabled style="opacity:0.55; cursor:not-allowed;">${statusText}</button>`;
+                
+            card.innerHTML = `
+                <div class="room-card-img" style="background: linear-gradient(135deg, #1a2744, #0f172a);">
+                    <span class="room-img-placeholder">${config.icon}</span>
+                    <div class="room-badge">${room.type}</div>
+                </div>
+                <div class="room-card-body">
+                    <h3>Phòng ${room.roomNumber}</h3>
+                    <div class="room-features">
+                        <span class="room-feature">🛏️ ${room.type === 'VIP' ? '2 King' : '1 King'}</span>
+                        <span class="room-feature">📐 ${room.type === 'VIP' ? '80m²' : room.type === 'Deluxe' ? '50m²' : '35m²'}</span>
+                        <span class="room-feature">🌊 View Đẹp</span>
+                        <span class="room-feature">${statusText}</span>
+                    </div>
+                    <p style="color: #64748b; font-size: 14px; line-height: 1.7; margin-top: 12px; font-weight: 300;">
+                        ${config.desc}
+                    </p>
+                </div>
+                <div class="room-card-footer">
+                    <div class="room-price" style="font-size:18px;">${formattedPrice} <span>/đêm</span></div>
+                    ${actionButton}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        if (window.observer) {
+            document.querySelectorAll('.room-card.animate-in').forEach(el => window.observer.observe(el));
+        }
+    }
+
+    function filterRooms(type, btn) {
+        currentFilter = type;
+        document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        renderRooms();
+    }
+
+    function sortRooms() {
+        renderRooms();
+        showToast('Đã sắp xếp phòng theo lựa chọn của bạn!', 'info', 2000);
+    }
+</script>

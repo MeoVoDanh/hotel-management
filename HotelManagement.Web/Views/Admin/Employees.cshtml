@@ -1,0 +1,227 @@
+@{
+    ViewData["Title"] = "Employees";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="main">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Quản Lý Nhân Viên</h1>
+        <button class="add-btn" onclick="showAddEmployeeModal()">+ Thêm Nhân Viên</button>
+    </div>
+
+    <!-- Employee List -->
+    <div class="content-box">
+        <h2>Danh Sách Nhân Viên</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Họ Tên</th>
+                    <th>Email</th>
+                    <th>Vai Trò (Role)</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="employeesTableBody">
+                <!-- Rendered dynamically -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let employees = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadEmployees();
+    });
+
+    function loadEmployees() {
+        fetch(`${window.API_BASE}/api/employees`, {
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            employees = data;
+            renderEmployees();
+        })
+        .catch(err => {
+            console.error("Error loading employees", err);
+            alert("Lỗi khi tải danh sách nhân viên!");
+        });
+    }
+
+    function renderEmployees() {
+        const tbody = document.getElementById("employeesTableBody");
+        tbody.innerHTML = "";
+
+        if (employees.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>Chưa có nhân viên nào.</td></tr>";
+            return;
+        }
+
+        employees.forEach(emp => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>NV00${emp.id}</td>
+                <td><strong>${emp.name}</strong></td>
+                <td>${emp.email || 'N/A'}</td>
+                <td><span style="font-weight:600; color:#d4af37;">${emp.role}</span></td>
+                <td>
+                    <button class="edit-btn" onclick="showEditEmployeeModal(${emp.id})">Sửa</button>
+                    <button class="delete-btn" style="background:#ef4444; margin-left: 8px;" onclick="deleteEmployee(${emp.id})">Xóa</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function showAddEmployeeModal() {
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "employeeModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeEmployeeModal()">✕</button>
+                <h2>Thêm Nhân Viên</h2>
+                <form id="employeeForm" onsubmit="saveNewEmployee(event)">
+                    <div class="form-group-modal">
+                        <label>Họ Tên</label>
+                        <input type="text" id="mEmpName" placeholder="Nguyễn Văn Admin" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Email Đăng Nhập</label>
+                        <input type="email" id="mEmpEmail" placeholder="employee@hotel.com" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Vai Trò (Role)</label>
+                        <select id="mEmpRole">
+                            <option value="Admin">Admin (Quản trị)</option>
+                            <option value="Receptionist">Receptionist (Lễ tân)</option>
+                        </select>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Mật Khẩu</label>
+                        <input type="password" id="mEmpPassword" placeholder="Nhập mật khẩu đăng nhập" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <button type="button" class="btn btn-outline" onclick="closeEmployeeModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function showEditEmployeeModal(id) {
+        const emp = employees.find(x => x.id === id);
+        if (!emp) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "modal-overlay";
+        overlay.id = "employeeModal";
+        overlay.innerHTML = `
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeEmployeeModal()">✕</button>
+                <h2>Sửa Nhân Viên NV00${emp.id}</h2>
+                <form id="employeeForm" onsubmit="saveEditEmployee(event, ${emp.id})">
+                    <div class="form-group-modal">
+                        <label>Họ Tên</label>
+                        <input type="text" id="mEmpName" value="${emp.name}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Email Đăng Nhập</label>
+                        <input type="email" id="mEmpEmail" value="${emp.email || ''}" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label>Vai Trò (Role)</label>
+                        <select id="mEmpRole">
+                            <option value="Admin" ${emp.role === 'Admin' ? 'selected' : ''}>Admin (Quản trị)</option>
+                            <option value="Receptionist" ${emp.role === 'Receptionist' ? 'selected' : ''}>Receptionist (Lễ tân)</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                        <button type="button" class="btn btn-outline" onclick="closeEmployeeModal()">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function closeEmployeeModal() {
+        const modal = document.getElementById("employeeModal");
+        if (modal) modal.remove();
+    }
+
+    function saveNewEmployee(e) {
+        e.preventDefault();
+        const name = document.getElementById("mEmpName").value.trim();
+        const email = document.getElementById("mEmpEmail").value.trim();
+        const role = document.getElementById("mEmpRole").value;
+        const password = document.getElementById("mEmpPassword").value;
+
+        fetch(`${window.API_BASE}/api/employees`, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, email, role, passwordHash: password })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể thêm nhân viên mới");
+            alert("Thêm nhân viên thành công!");
+            closeEmployeeModal();
+            loadEmployees();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function saveEditEmployee(e, id) {
+        e.preventDefault();
+        const name = document.getElementById("mEmpName").value.trim();
+        const email = document.getElementById("mEmpEmail").value.trim();
+        const role = document.getElementById("mEmpRole").value;
+
+        const originalEmployee = employees.find(x => x.id === id);
+        const passwordHash = originalEmployee ? originalEmployee.passwordHash : "";
+
+        fetch(`${window.API_BASE}/api/employees/${id}`, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            },
+            body: JSON.stringify({ name, email, role, passwordHash })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể cập nhật nhân viên");
+            alert("Cập nhật thông tin nhân viên thành công!");
+            closeEmployeeModal();
+            loadEmployees();
+        })
+        .catch(err => alert(err.message));
+    }
+
+    function deleteEmployee(id) {
+        if (!confirm("Bạn có chắc chắn muốn xóa nhân viên này?")) return;
+
+        fetch(`${window.API_BASE}/api/employees/${id}`, {
+            method: 'DELETE',
+            headers: { 
+                'Authorization': `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Không thể xóa nhân viên");
+            alert("Xóa nhân viên thành công!");
+            loadEmployees();
+        })
+        .catch(err => alert(err.message));
+    }
+</script>

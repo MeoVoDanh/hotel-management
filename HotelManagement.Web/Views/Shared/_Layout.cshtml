@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - KTTD Hotel</title>
+
+    <link rel="stylesheet" href="~/css/admin.css" />
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>KTTD Hotel</h2>
+
+        <ul>
+
+            <li>
+                <a href="/Admin/Dashboard">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Rooms">Rooms</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Bookings">Bookings</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Customers">Customers</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Employees">Employees</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Reports">Reports</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Services">Services</a>
+            </li>
+
+            <li>
+                <a href="/Admin/Settings">Settings</a>
+            </li>
+
+            <li>
+                <a href="/User/Login" onclick="localStorage.clear();">Logout</a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    @RenderBody()
+
+</body>
+</html>
